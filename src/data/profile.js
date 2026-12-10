@@ -20,7 +20,7 @@ export const profile = {
   phoneDisplay: '0329 1137241',
   phoneIntl: '923291137241',
   siteUrl: 'https://zunairaalifsd.github.io/',
-  repoUrl: 'https://github.com/zunairaalifsd/zunairaalifsd',
+  repoUrl: 'https://github.com/zunairaalifsd/zunairaalifsd.github.io',
   // Social profiles that exist. Instagram/Facebook handles were not supplied,
   // so those links are intentionally absent rather than guessed.
   social: [],
