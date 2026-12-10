@@ -1,0 +1,318 @@
+/* ==========================================================================
+   Typographic identity
+   --------------------------------------------------------------------------
+   Art direction, not decoration. Three rules hold the whole page together:
+
+   1. Contrast of scale. The hero runs one enormous display line against a
+      small, letterspaced kicker. Nothing sits in the middle.
+   2. Baseline discipline. Every display block is set to a whole-line rhythm so
+      ascenders and the hairline rule line up across breakpoints.
+   3. No gradient type. Colour arrives from light — a soft glow behind the
+      stroke and one real accent on the final word — never a rainbow fill.
+   ========================================================================== */
+
+/* ── Hero ─────────────────────────────────────────────────────────────── */
+
+.hero__title {
+  --hero-gap: clamp(0.1rem, 0.35vw, 0.28rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--hero-gap);
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 6.2vw, 4.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  max-width: 100%;
+  /* A faint luminous wash behind the letterforms: light, not paint. */
+  text-shadow: 0 0 42px rgba(72, 201, 232, 0.13);
+}
+
+/* Line 1 — "Turning  Ideas", set tight with a deliberate indent on the second
+   word. The indent is the composition: it opens a pocket of air that the
+   portrait stage sits into. */
+.hero__line {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+}
+
+.hero__line--lead {
+  font-size: 1em;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.hero__word {
+  display: inline-block;
+}
+
+.hero__word--shift {
+  /* Optical indent — reads as a considered move rather than a wrapped line. */
+  margin-left: clamp(0.5rem, 1.6vw, 1.9rem);
+  color: var(--text-soft);
+}
+
+/* Line 2 — the quiet line. A hairline rule plus lowercase, wide-tracked type at
+   roughly a third the size. This is the line a human art director would set to
+   stop the headline shouting. */
+.hero__line--rule {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.55rem, 1.2vw, 1rem);
+  margin-block: clamp(0.35rem, 0.9vw, 0.7rem);
+  font-size: 0.29em;
+  line-height: 1;
+}
+
+.hero__hair {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(1.8rem, 4.6vw, 3.6rem);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.55));
+}
+
+.hero__kicker {
+  font-family: var(--font-body);
+  font-size: 1em;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-transform: lowercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Line 3 — the display line. Slight positive tracking and a heavier weight so
+   the eye lands here last and hardest. */
+.hero__line--display {
+  align-items: flex-end;
+  gap: 0;
+  font-size: clamp(1.06em, 1.06em, 1.12em);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 0.9;
+  color: var(--text);
+}
+
+.hero__stories {
+  /* A single hard-edged highlight from the top-left keeps the face from
+     flattening under the glow. */
+  background-image: linear-gradient(168deg, #ffffff 22%, #dff6fb 62%, #a9dfe9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero__period {
+  color: var(--aqua);
+  text-shadow: 0 0 24px rgba(82, 229, 208, 0.55);
+  margin-left: -0.055em;
+}
+
+@media (max-width: 720px) {
+  .hero__title {
+    font-size: clamp(2.45rem, 10.8vw, 3.25rem);
+    letter-spacing: -0.038em;
+  }
+
+  .hero__line--lead {
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+  }
+
+  .hero__line--rule {
+    font-size: 0.32em;
+    margin-block: 0.55rem 0.5rem;
+  }
+
+  .hero__kicker {
+    letter-spacing: 0.3em;
+  }
+}
+
+/* ── Section heading, editorial treatment ─────────────────────────────── */
+
+.section-title--editorial {
+  display: flex;
+  flex-direction: column;
+  gap: 0.04em;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.95rem, 4.1vw, 3.15rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  max-width: 15ch;
+}
+
+.section-title--editorial .ed-l1 {
+  color: var(--text-soft);
+}
+
+.section-title--editorial .ed-l2 {
+  padding-left: clamp(0.6rem, 2.4vw, 2.2rem);
+  color: var(--text);
+}
+
+/* The third line carries the only colour in the heading, and it carries it on a
+   real photograph-free surface: an italic statement word beside a solid one. */
+.section-title--editorial .ed-l3 {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  padding-left: clamp(1.2rem, 4.8vw, 4.4rem);
+}
+
+.section-title--editorial em {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
+
+.section-title--editorial .ed-gap {
+  display: inline-block;
+  width: 0.26em;
+}
+
+.section-title--editorial .ed-good {
+  position: relative;
+  color: var(--text);
+}
+
+/* A hand-drawn underscore under the last word: one gesture, drawn once. */
+.section-title--editorial .ed-good::after {
+  content: '';
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -0.045em;
+  height: 0.085em;
+  border-radius: 50%;
+  background: linear-gradient(90deg, rgba(82, 229, 208, 0), rgba(82, 229, 208, 0.85) 22%, rgba(84, 139, 255, 0.75) 78%, rgba(150, 117, 255, 0));
+  transform: rotate(-0.8deg);
+}
+
+.section-title--editorial .ed-dot {
+  color: var(--aqua);
+  margin-left: -0.045em;
+}
+
+@media (max-width: 720px) {
+  .section-title--editorial {
+    font-size: clamp(1.8rem, 8.4vw, 2.5rem);
+    max-width: 100%;
+  }
+
+  .section-title--editorial .ed-l2 {
+    padding-left: 0.4rem;
+  }
+
+  .section-title--editorial .ed-l3 {
+    padding-left: 0.9rem;
+  }
+}
+
+/* ── Lockup (mark + wordmark) ─────────────────────────────────────────── */
+
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.62rem;
+  min-width: 0;
+}
+
+.lockup__mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  filter: drop-shadow(0 4px 14px rgba(72, 201, 232, 0.22));
+}
+
+.lockup__mark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lockup__text {
+  display: grid;
+  gap: 0.08rem;
+  min-width: 0;
+}
+
+.lockup__name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.lockup__sub {
+  font-size: 0.62rem;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: var(--muted-dim);
+}
+
+/* Brand mark inside the header: the SVG fills the existing plate. */
+.brand__mark {
+  display: grid;
+  place-items: center;
+  overflow: visible;
+}
+
+.brand__mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lockup__mark svg,
+  .brand__mark svg {
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+
+  .brand:hover .brand__mark svg,
+  .brand:focus-visible .brand__mark svg {
+    transform: rotate(-8deg) scale(1.04);
+  }
+}
+
+/* ── Identity card: the mark as a small seal beside the name ──────────── */
+
+.about__ident {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.about__seal {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: radial-gradient(circle at 40% 30%, rgba(11, 37, 56, 0.9), rgba(2, 8, 12, 0.95));
+  border: 1px solid rgba(var(--aqua-rgb), 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.about__seal svg {
+  width: 80%;
+  height: 80%;
+  display: block;
+}
+
+.about__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
