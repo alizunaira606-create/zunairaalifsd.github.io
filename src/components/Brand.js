@@ -16,11 +16,9 @@ export function mountBrand() {
     plate.innerHTML = markSvg({ id: `plate-${index}`, mono: false });
   });
 
-  // Any plain <img data-brand-img> gets the same asset, for contexts that need
-  // a real image element (print, email, structured-data thumbnails).
-  Array.from(document.querySelectorAll('[data-brand-img]')).forEach((img) => {
-    img.src = `${import.meta.env.BASE_URL}brand/mark.svg`;
-  });
+  // N.B. No <img> is written for the mark. A root-absolute URL in markup is what
+  // broke this site when Pages served it from a sub-path; the mark is inline SVG
+  // here, and the standalone file is only referenced from structured data.
 
   return { plates: plates.length };
 }
