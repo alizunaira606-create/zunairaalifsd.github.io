@@ -9,10 +9,12 @@ import './styles/global.css';
 import './styles/glass.css';
 import './styles/components.css';
 import './styles/sections.css';
+import './styles/typography.css';
 import './styles/responsive.css';
 
 import { mountLoader } from './components/Loader.js';
 import { mountNavigation } from './components/Navigation.js';
+import { mountBrand } from './components/Brand.js';
 import { mountHero } from './components/Hero.js';
 import { mountServices, mountSkills, mountProcess, mountClients } from './components/Sections.js';
 import { mountGallery } from './components/Gallery.js';
@@ -25,6 +27,7 @@ import { $ } from './lib/dom.js';
 const boot = () => {
   // ── Content first, so the page is complete even if WebGL never starts ──
   const lightbox = createLightbox();
+  mountBrand();
   mountNavigation();
   mountHero($('#home'));
   mountServices();
@@ -65,14 +68,20 @@ const boot = () => {
 
       // Clicking empty space raises a ripple exactly where the pointer meets
       // the water plane. Clicks on real UI are ignored so nothing interferes.
+      // Pointer interaction with the water/bubble layer.
+      // A touch or click on empty space bursts any bubble under the cursor and
+      // raises a ripple; moving the cursor through bubbles pops them in passing.
       document.addEventListener(
         'pointerdown',
         (event) => {
           const target = event.target;
           if (!(target instanceof Element)) return;
-          if (target.closest('a, button, input, select, textarea, [role="button"], .lightbox, .drawer')) return;
+          if (target.closest('a, button, input, select, textarea, [role="button"], .lightbox, .drawer, .cb')) return;
+          const ndcX = (event.clientX / window.innerWidth) * 2 - 1;
+          const ndcY = -((event.clientY / window.innerHeight) * 2 - 1);
+          scene.popBubblesAt(ndcX * 3.6, ndcY * 2.3);
           const point = scene.projectToWater(event.clientX, event.clientY);
-          if (point) scene.rippleAt(point.x * 0.42, point.y * 0.42, 1);
+          if (point) scene.rippleAt(point.x * 0.42, point.y * 0.42, 1.15);
         },
         { passive: true }
       );
@@ -157,6 +166,12 @@ const boot = () => {
   window.__portfolio = {
     get tier() {
       return scene?.tier ?? 'off';
+    },
+    get bubblePops() {
+      return scene?.bubblePops ?? 0;
+    },
+    get debug() {
+      return scene?.debugState() ?? null;
     },
     dispose: () => scene?.dispose(),
   };

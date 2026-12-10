@@ -25,7 +25,7 @@
     <meta property="og:image" content="https://zunairaalifsd.github.io/images/brand/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Zunaira Ali portfolio cover with sample branding and menu design work" />
+    <meta property="og:image:alt" content="Zunaira Ali — social media design, brand identity and video editing, with the site logo and selected menu design work" />
     <meta property="og:locale" content="en_PK" />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -36,8 +36,10 @@
     />
     <meta name="twitter:image" content="https://zunairaalifsd.github.io/images/brand/og-cover.jpg" />
 
+    <!-- One mark, every surface. Both files come from `npm run brand`. -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png" />
+    <link rel="icon" href="/images/brand/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/brand/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
     <link rel="preload" as="image" href="/images/profile/zunaira-portrait.webp" />
@@ -54,6 +56,8 @@
             "name": "Zunaira Ali",
             "alternateName": "Zeeten",
             "url": "https://zunairaalifsd.github.io/",
+            "mainEntityOfPage": { "@id": "https://zunairaalifsd.github.io/#profilepage" },
+            "logo": "https://zunairaalifsd.github.io/brand/mark.svg",
             "image": "https://zunairaalifsd.github.io/images/profile/zunaira-portrait.webp",
             "email": "mailto:alizunaira606@gmail.com",
             "telephone": "+923291137241",
@@ -77,12 +81,27 @@
             }
           },
           {
+            "@type": "ProfilePage",
+            "@id": "https://zunairaalifsd.github.io/#profilepage",
+            "url": "https://zunairaalifsd.github.io/",
+            "name": "Zunaira Ali — Creative Portfolio",
+            "isPartOf": { "@id": "https://zunairaalifsd.github.io/#website" },
+            "about": { "@id": "https://zunairaalifsd.github.io/#person" },
+            "mainEntity": { "@id": "https://zunairaalifsd.github.io/#person" },
+            "inLanguage": "en",
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://zunairaalifsd.github.io/images/profile/zunaira-portrait.webp"
+            }
+          },
+          {
             "@type": "WebSite",
             "@id": "https://zunairaalifsd.github.io/#website",
             "url": "https://zunairaalifsd.github.io/",
             "name": "Zunaira Ali — Creative Portfolio",
             "inLanguage": "en",
-            "publisher": { "@id": "https://zunairaalifsd.github.io/#person" }
+            "publisher": { "@id": "https://zunairaalifsd.github.io/#person" },
+            "image": "https://zunairaalifsd.github.io/images/brand/og-cover.jpg" 
           },
           {
             "@type": "CollectionPage",
@@ -126,7 +145,7 @@
     <header class="header" id="site-header">
       <div class="header__inner">
         <a class="brand" href="#home" aria-label="Zunaira Ali — back to top">
-          <span class="brand__mark" aria-hidden="true">ZA</span>
+          <span class="brand__mark" data-brand-mark aria-hidden="true"></span>
           <span class="brand__text">
             <span class="brand__name">Zunaira Ali</span>
             <span class="brand__role">Social · Design · Video</span>
@@ -172,9 +191,17 @@
               </p>
 
               <h1 class="hero__title" id="hero-title">
-                <span class="line">Turning Ideas</span>
-                <span class="line fade">Into Visual</span>
-                <span class="line outline">Stories.</span>
+                <span class="hero__line hero__line--lead">
+                  <span class="hero__word">Turning</span>
+                  <span class="hero__word hero__word--shift">Ideas</span>
+                </span>
+                <span class="hero__line hero__line--rule">
+                  <span class="hero__hair" aria-hidden="true"></span>
+                  <span class="hero__kicker">into visual</span>
+                </span>
+                <span class="hero__line hero__line--display">
+                  <span class="hero__stories">Stories</span><span class="hero__period" aria-hidden="true">.</span>
+                </span>
               </h1>
 
               <p class="hero__lede" data-hero-intro>
@@ -265,8 +292,10 @@
           <div class="section__head">
             <div>
               <p class="eyebrow">About</p>
-              <h2 class="section-title" id="about-title" data-reveal>
-                More than just making things <em>look good.</em>
+              <h2 class="section-title section-title--editorial" id="about-title" data-reveal>
+                <span class="ed-l1">More than just</span>
+                <span class="ed-l2">making things</span>
+                <span class="ed-l3"><em>look</em><span class="ed-gap" aria-hidden="true">&nbsp;</span><span class="ed-good">good</span><span class="ed-dot" aria-hidden="true">.</span></span>
               </h2>
             </div>
             <p class="lead" data-reveal>
@@ -288,9 +317,12 @@
                     decoding="async"
                   />
                 </div>
-                <div>
-                  <strong style="font-family: var(--font-display); font-size: 1.05rem">Zunaira Ali</strong>
-                  <p class="small" style="margin: 0.15rem 0 0">Social media content creator · Graphic designer · Video editor</p>
+                <div class="about__ident">
+                  <span class="about__seal" data-brand-mark aria-hidden="true"></span>
+                  <div>
+                    <strong class="about__name">Zunaira Ali</strong>
+                    <p class="small" style="margin: 0.15rem 0 0">Social media content creator · Graphic designer · Video editor</p>
+                  </div>
                 </div>
               </div>
 
@@ -656,7 +688,7 @@
         <div class="footer__grid">
           <div class="footer__brand">
             <a class="brand" href="#home" aria-label="Zunaira Ali — back to top">
-              <span class="brand__mark" aria-hidden="true">ZA</span>
+              <span class="brand__mark" data-brand-mark aria-hidden="true"></span>
               <span class="brand__text">
                 <span class="brand__name">Zunaira Ali</span>
                 <span class="brand__role">Zeeten Design Studio</span>

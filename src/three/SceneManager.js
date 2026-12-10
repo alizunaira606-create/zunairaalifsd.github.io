@@ -10,9 +10,10 @@ import {
   Group,
 } from 'three';
 import { createWater } from './water.js';
-import { createGlassSculpture } from './glass.js';
+import { createGlassBubbles } from './glassOrbs.js';
 import { createParticles } from './particles.js';
 import { createBeams } from './beams.js';
+import { createBubbles } from './bubbles.js';
 import { detectTier, tierSettings, prefersReducedMotion } from './quality.js';
 import { palette } from './palette.js';
 
@@ -61,25 +62,44 @@ export function createScene(canvas) {
     caustics: settings.caustics,
   });
 
-  const glass = createGlassSculpture({ detail: settings.glassDetail });
-  glass.mesh.position.set(2.55, 0.75, -4.3);
-  glass.mesh.scale.setScalar(0.95);
+  const glass = createGlassBubbles({ detail: settings.glassDetail });
+  // The cluster sits right of centre, behind the portrait stage, so it reads as
+  // depth behind the artwork rather than a subject competing with it.
+  glass.group.position.set(0.55, 0.1, -0.9);
 
   const particles = createParticles({ count: settings.particles });
   const beams = createBeams({ count: settings.beams });
 
+  // Touchable bubbles. The count scales with the tier so a low-power phone
+  // still gets the interaction without paying for a full field.
+  const bubbleCount = tier === 'high' ? 22 : tier === 'medium' ? 15 : 9;
+  const bubbles = createBubbles({ count: tier === 'off' ? 0 : bubbleCount });
+  bubbles.setPopCallback((x, y, r) => water.ripple(x, y * 1.15, 0.55 + r * 1.4));
+  bubbles.setViewport(window.innerHeight, camera.fov);
+
   const rig = new Group();
-  rig.add(glass.mesh);
+  rig.add(glass.group);
   rig.add(particles.points);
   rig.add(beams.group);
+  rig.add(bubbles.group);
 
   scene.add(water.mesh);
   scene.add(rig);
+
+  // Diagnostic switch for the visual test harness: ?hide=glass,particles,beams,bubbles
+  const hide = new URLSearchParams(location.search).get('hide');
+  if (hide) {
+    const map = { glass: glass.group, particles: particles.points, beams: beams.group, bubbles: bubbles.group };
+    hide.split(',').forEach((k) => { if (map[k]) map[k].visible = false; });
+  }
 
   const clock = new Clock();
   const raycaster = new Raycaster();
   const pointer = new Vector2(0, 0);
   const pointerTarget = new Vector2(0, 0);
+  // Bubbles only react once the pointer has actually entered the page, so a
+  // freshly loaded page is not silently popping bubbles at the origin.
+  let pointerSeen = false;
 
   let frameId = 0;
   let running = false;
@@ -96,6 +116,7 @@ export function createScene(canvas) {
     if (width === 0 || height === 0) return;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, settings.dpr));
     renderer.setSize(width, height, false);
+    bubbles.setViewport(height, camera.fov);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     // Responsive sculpture placement.
@@ -104,12 +125,11 @@ export function createScene(canvas) {
       // is nowhere to place a foreground object without it crossing text.
       // Drop the sculpture and keep the water surface + particles, which sit
       // behind the content by design.
-      glass.mesh.visible = false;
+      glass.group.visible = false;
       camera.position.set(0, 0.2, 5.8);
     } else {
-      glass.mesh.visible = true;
-      glass.mesh.position.set(2.55, 0.75, -4.3);
-      glass.mesh.scale.setScalar(0.95);
+      glass.group.visible = true;
+      glass.group.position.set(0.55, 0.1, -0.9);
       camera.position.set(0, 0.35, 5.1);
     }
   };
@@ -141,8 +161,13 @@ export function createScene(canvas) {
   };
 
   const onPointerMove = (event) => {
+    pointerSeen = true;
     pointerTarget.x = (event.clientX / window.innerWidth) * 2 - 1;
     pointerTarget.y = -((event.clientY / window.innerHeight) * 2 - 1);
+  };
+
+  const onPointerLeave = () => {
+    pointerSeen = false;
   };
 
   const tick = (now = 0) => {
@@ -151,16 +176,22 @@ export function createScene(canvas) {
     if (now - lastFrame < minFrameGap) return;
     lastFrame = now;
 
-    elapsed += Math.min(clock.getDelta(), 0.05);
+    const dt = Math.min(clock.getDelta(), 0.05);
+    elapsed += dt;
 
     pointer.lerp(pointerTarget, prefersReducedMotion() ? 0 : 0.045);
 
     water.update(elapsed);
     water.setPointer(pointer.x * 0.5, pointer.y * 0.5);
-    glass.update(elapsed, pointer);
+    glass.update(elapsed);
+    glass.setPointer(pointer.x, pointer.y);
     particles.update(elapsed);
     particles.setPointer(pointer.x * 0.3, pointer.y * 0.25);
     beams.update(elapsed);
+
+    // Bubbles follow the pointer so touching one bursts it.
+    bubbles.setPointer(pointer.x, pointer.y, pointerSeen);
+    bubbles.update(elapsed, dt);
 
     // Subtle camera dolly toward the pointer.
     camera.position.x += (pointer.x * 0.32 - camera.position.x) * 0.02;
@@ -186,6 +217,7 @@ export function createScene(canvas) {
     window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerleave', onPointerLeave, { passive: true });
 
     // Pause when the tab is hidden.
     onVisibility = () => {
@@ -230,6 +262,18 @@ export function createScene(canvas) {
     rippleAt(x, y, strength = 1) {
       water.ripple(x, y, strength);
     },
+    /** Burst every bubble near a world point; returns how many popped. */
+    popBubblesAt(x, y) {
+      const popped = bubbles.popAt(x, y);
+      return popped ? 1 : 0;
+    },
+    get bubblePops() {
+      return bubbles.pops;
+    },
+    /** Debug/AQA handle: introspection without touching internals at runtime. */
+    debugState() {
+      return { pointerSeen, px: pointer.x, py: pointer.y, pops: bubbles.pops, bubbles: bubbles.debug() };
+    },
     /** Convert a viewport coordinate to the water plane's local coordinates. */
     projectToWater(clientX, clientY) {
       const ndc = new Vector2(
@@ -249,12 +293,14 @@ export function createScene(canvas) {
       window.removeEventListener('resize', resize);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerleave', onPointerLeave);
       if (onVisibility) document.removeEventListener('visibilitychange', onVisibility);
       if (observer) observer.disconnect();
       water.dispose();
       glass.dispose();
       particles.dispose();
       beams.dispose();
+      bubbles.dispose();
       renderer.dispose();
       renderer.forceContextLoss?.();
     },

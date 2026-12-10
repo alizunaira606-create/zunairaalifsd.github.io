@@ -129,6 +129,25 @@ check('lightbox mounted', Boolean(q('#lightbox')));
 check('loader mounted', Boolean(q('#site-loader')));
 check('footer year filled', q('[data-year]')?.textContent === String(new Date().getFullYear()));
 
+// ── Brand, typography and the loader's orbit ──────────────────────────────
+const markHosts = qa('[data-brand-mark]');
+check('brand mark injected everywhere it is used', markHosts.length === 3, `${markHosts.length} plates`);
+check(
+  'every brand mark renders the same geometry',
+  markHosts.every((host) => host.querySelector('svg path')?.getAttribute('d')?.startsWith('M32 3.6')),
+  'master mark path'
+);
+check('orbiting platforms rendered', qa('.orb__plate').length === 8, `${qa('.orb__plate').length} glyphs`);
+check('orbit portrait points at the real photo', Boolean(q('.orb__portrait image')));
+check('loader cannot trap the visitor', Boolean(q('[data-loader-skip]')));
+check('hero headline keeps its words', /Turning\s*Ideas\s*into visual\s*Stories\./i.test(q('h1')?.textContent ?? ''), q('h1')?.textContent?.replace(/\s+/g, ' ').trim());
+check(
+  'about headline keeps its words',
+  /More than just\s*making things\s*look\s*good\./i.test(q('#about-title')?.textContent ?? ''),
+  q('#about-title')?.textContent?.replace(/\s+/g, ' ').trim()
+);
+check('no gradient-filled headline text', !/background-clip:\s*text/.test(q('#about-title') ? window.getComputedStyle(q('#about-title')).backgroundImage : ''));
+
 // ── Contact wiring ────────────────────────────────────────────────────────
 const whatsapp = q('[data-contact-whatsapp]');
 check(
