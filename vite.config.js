@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 
 /**
- * GitHub Pages user site: https://zunairaalifsd.github.io/
+ * GitHub Pages user site: https://alizunaira606-create.github.io/
  * The repository is a *user* site served from the domain root, so the base is "/".
  * All runtime asset URLs go through import.meta.env.BASE_URL so the bundle keeps
  * working if the site is ever served from a project sub-path

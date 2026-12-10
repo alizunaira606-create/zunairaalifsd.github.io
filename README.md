@@ -2,7 +2,7 @@
 
 A 3D water-glass portfolio for **Zunaira Ali**, social media content creator, graphic
 designer and video editor. Built as a static site and deployed to GitHub Pages at
-<https://zunairaalifsd.github.io/>.
+<https://alizunaira606-create.github.io/>.
 
 Every piece of artwork shown is Zunaira's own work. Nothing on the site is stock
 imagery, and no client, statistic or testimonial has been invented.
