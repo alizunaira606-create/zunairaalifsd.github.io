@@ -1,9 +1,13 @@
 name: Deploy to GitHub Pages
 
 # Builds the Vite bundle and publishes dist/ with GitHub's official Pages actions.
-# `enablement: true` below switches the Pages source to "GitHub Actions" on the
-# first run, so no manual settings step is required. If the repository's Pages
-# site has never been created, this workflow creates it.
+#
+# This is the ONLY Pages workflow in the repository. GitHub's gallery templates
+# ("Deploy static content", "Deploy Jekyll with Pages") were removed because they
+# ran on the same push, uploaded the un-built source tree, and fought this one for
+# the `pages` concurrency group — whichever finished last decided what the site
+# served. If you add a workflow from that gallery again, delete it or disable it;
+# do not let it publish.
 
 on:
   push:
