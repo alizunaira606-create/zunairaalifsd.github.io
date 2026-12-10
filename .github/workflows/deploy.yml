@@ -42,6 +42,32 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Resolve *which* URL this repository is actually served from before
+      # building. A user site (repo named owner.github.io, or any repo with a
+      # custom domain) lives at "/", but otherwise Pages serves a project page at
+      # "/<repo>/". Building for the wrong one produces a site whose every asset
+      # 404s, so read it from the API rather than assume.
+      - name: Resolve the Pages base path
+        id: base
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          html_url=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.html_url // empty' 2>/dev/null || true)
+          site="https://${GITHUB_REPOSITORY_OWNER}.github.io"
+          if [[ -n "$html_url" && "$html_url" == "$site/" ]]; then
+            base="/"
+          else
+            repo="${GITHUB_REPOSITORY#*/}"
+            if [[ "$repo" == "${GITHUB_REPOSITORY_OWNER}.github.io" ]]; then
+              base="/"
+            else
+              base="/${repo}/"
+            fi
+          fi
+          echo "Pages URL: ${html_url:-<not created>} → base ${base}"
+          echo "path=${base}" >> "$GITHUB_OUTPUT"
+
       - name: Regenerate the image manifest
         # Keeps src/data/media.js in sync with whatever is in public/images/work.
         run: npm run media
@@ -51,6 +77,8 @@ jobs:
         run: npm run projects
 
       - name: Build
+        env:
+          BASE_PATH: ${{ steps.base.outputs.path }}
         run: npm run build
 
       - name: Verify the boot smoke test

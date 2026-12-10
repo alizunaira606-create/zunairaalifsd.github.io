@@ -177,7 +177,7 @@ export function mountLoader({ onComplete } = {}) {
           <!-- portrait inside the aperture -->
           <g class="orb__portrait" clip-path="url(#portraitClip)">
             <circle cx="100" cy="100" r="24.6" fill="#04121c" fill-opacity="0.9"/>
-            <image href="/images/profile/zunaira-square.webp" x="77.5" y="77.5" width="45" height="45"
+            <image href="${import.meta.env.BASE_URL}images/profile/zunaira-square.webp" x="77.5" y="77.5" width="45" height="45"
                    preserveAspectRatio="xMidYMid slice"/>
             <circle cx="100" cy="100" r="22.5" fill="none" stroke="url(#orbitStroke)" stroke-width="1.1" stroke-opacity="0.9"/>
             <circle cx="100" cy="100" r="27.2" fill="none" stroke="url(#orbitStroke)" stroke-width="0.5" stroke-opacity="0.35" stroke-dasharray="2 4"/>
