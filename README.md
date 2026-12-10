@@ -1,183 +1,329 @@
-# Zunaira Ali | Creative Portfolio & Digital Studio
 
-<p align="center">
-  <strong>CREATIVE THINKING. DIGITAL CRAFT. MEANINGFUL EXPERIENCES.</strong>
-</p>
+<!-- =========================================================
+     ZUNaira ALI | PREMIUM CREATIVE PORTFOLIO
+     GitHub Repository README
+========================================================== -->
 
-<p align="center">
-  A premium 3D interactive portfolio showcasing the creative work, professional services, digital solutions, and technical capabilities of <strong>Zunaira Ali</strong>.
-</p>
+<div align="center">
 
-<p align="center">
-  <a href="https://alizunaira606-create.github.io/">Live Portfolio</a> •
-  <a href="mailto:alizunaira606@gmail.com">Email</a> •
-  <a href="https://github.com/zunairaalifsd">GitHub</a>
-</p>
+  <!-- HERO BANNER -->
+  <img
+    src="https://capsule-render.vercel.app/api?type=waving&color=0:071B33,30:075985,65:6D28D9,100:DB2777&height=230&section=header&text=Zunaira%20Ali&fontSize=65&fontColor=ffffff&fontAlignY=38&desc=CREATIVE%20DESIGNER%20%7C%20DIGITAL%20CREATOR%20%7C%20VIDEO%20EDITOR&descAlignY=60&descSize=15&animation=fadeIn"
+    width="100%"
+    alt="Zunaira Ali Creative Portfolio Banner"
+  />
 
----
+  <h1>✦ ZUN AIRA ALI ✦</h1>
 
-## About Zunaira Ali
+  ### Creative Vision. Digital Craft. Meaningful Experiences.
 
-**Zunaira Ali** is a multidisciplinary creative professional working across social media marketing, graphic design, video editing, content creation, and software development.
+  **Social Media Marketing · Graphic Design · Video Editing · Content Creation · Software Development**
 
-Her work combines creative direction, visual communication, digital marketing, and practical technology to help businesses establish a distinctive digital presence.
+  <br/>
 
-Her professional interests and capabilities also extend to supply chain management, data entry, and statistical analysis, bringing a combination of creative and analytical thinking to digital projects.
+  <a href="https://alizunaira606-create.github.io/">
+    <img src="https://img.shields.io/badge/🌐_LIVE_PORTFOLIO-Visit_Website-0891B2?style=for-the-badge&logoColor=white" alt="Live Portfolio"/>
+  </a>
+  <a href="mailto:alizunaira606@gmail.com">
+    <img src="https://img.shields.io/badge/CONTACT-Email_Me-DB2777?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
+  </a>
+  <a href="https://wa.me/923291137241">
+    <img src="https://img.shields.io/badge/WHATSAPP-Project_Enquiries-16A34A?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp"/>
+  </a>
 
-The portfolio represents her creative identity, professional services, selected client engagements, and digital work.
+  <br/><br/>
 
-### Professional Expertise
+  <img src="https://readme-typing-svg.demolab.com?font=Montserrat&weight=600&size=21&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=750&lines=Creative+Ideas+Into+Visual+Experiences;Social+Media+%26+Digital+Branding;Graphic+Design+%26+Video+Editing;Creative+Technology+%26+Web+Development" alt="Animated Introduction"/>
 
-- Social Media Marketing & Management
-- Social Media Content Creation
-- Graphic Design & Visual Communication
-- Video Editing & Reels Production
-- Brand Identity & Creative Direction
-- Website & Software Development
-- Digital Content Strategy
-- Supply Chain Management
-- Data Entry & Data Management
-- Statistical Analysis
+  <br/>
 
----
+  <img src="https://img.shields.io/badge/Creative_Identity-Premium-7C3AED?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Portfolio-Interactive-0891B2?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Experience-3D_WebGL-DB2777?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Deployment-GitHub_Pages-16A34A?style=flat-square"/>
 
-## Live Portfolio
-
-<https://alizunaira606-create.github.io/>
-
-The portfolio is designed as an immersive digital experience rather than a conventional template-based personal website.
-
-Its visual identity combines:
-
-- Cinematic 3D water environments.
-- Realistic glass and liquid materials.
-- Interactive water ripples.
-- Floating particles and atmospheric lighting.
-- Glassmorphism interface elements.
-- Smooth transitions and motion effects.
-- Responsive layouts and accessible navigation.
-- An integrated service enquiry assistant.
-
-The primary objective is to present creative work through a distinctive, modern, and technically optimized experience.
+</div>
 
 ---
 
-## Services & Creative Solutions
+## 👩‍🎨 About Me
 
-### 1. Social Media Marketing & Management
+Hello! I'm **Zunaira Ali**, a multidisciplinary creative professional passionate about transforming ideas into meaningful digital experiences.
 
-Helping businesses develop and maintain a professional social media presence.
+My professional interests combine creativity, communication, design, technology, and analytical thinking.
 
-Services include:
+I work across different areas of digital creation, including social media marketing, graphic design, video editing, content creation, and software development.
 
-- Social media page management.
+I believe that good digital work should not simply look attractive. It should communicate clearly, represent a brand professionally, and deliver practical value.
+
+### ✨ My Professional Identity
+
+| Area | Expertise |
+|:---|:---|
+| 📱 Social Media | Social Media Marketing & Management |
+| 🎨 Creative Design | Graphic Design & Visual Communication |
+| 🎬 Video Production | Video Editing & Reels Creation |
+| 🖌️ Branding | Logo Design & Brand Identity |
+| 💻 Development | Website & Software Development |
+| 📊 Analytics | Statistical Analysis & Data Management |
+| 📁 Administration | Data Entry & Documentation |
+| 🚚 Operations | Supply Chain Management |
+
+---
+
+## 💎 What I Do
+
+<div align="center">
+
+| 🎯 Creative Service | 💼 Professional Solutions |
+|:---|:---|
+| 📱 Social Media Marketing | Social Media Page Management |
+| 🎨 Graphic Design | Professional Marketing Creatives |
+| 🖌️ Logo Design | Brand Identity Development |
+| 🎬 Video Editing | Reels & Short-Form Videos |
+| 🖼️ Thumbnail Design | YouTube & Social Media Thumbnails |
+| 📢 Promotional Design | Posters, Flyers & Banners |
+| 💻 Website Development | Custom Web Solutions |
+| 📊 Data Services | Data Entry & Statistical Analysis |
+
+</div>
+
+### 📱 Social Media Marketing & Management
+
+- Social media account management.
 - Content planning and creative direction.
-- Social media post design.
-- Promotional campaign creatives.
-- Brand consistency and visual identity.
-- Reels and short-form content.
-- Business-focused social media content.
-- Platform-specific creative materials.
+- Instagram and Facebook post design.
+- Promotional campaigns and marketing creatives.
+- Brand consistency and visual communication.
+- Short-form content planning.
+- Business-focused digital content.
 
-### 2. Graphic Design & Branding
-
-Creating professional visual identities and marketing materials.
-
-Services include:
+### 🎨 Graphic Design & Branding
 
 - Custom logo design.
 - Complete brand identity.
-- Social media post designs.
-- Instagram and Facebook creatives.
+- Business cards and promotional materials.
+- Social media graphics.
+- Flyers, posters and brochures.
+- Advertising banners.
 - YouTube thumbnails.
-- Business cards.
-- Flyers and brochures.
-- Promotional banners.
-- Posters and advertisements.
-- Marketing and branding materials.
+- Professional visual communication.
 
-### 3. Video Editing & Content Production
+### 🎬 Video Editing & Content Creation
 
-Creating engaging visual content for digital platforms.
-
-Services include:
-
-- Social media video editing.
 - Instagram Reels editing.
 - Short-form promotional videos.
 - YouTube video editing.
 - Video transitions and effects.
-- Text animations and motion graphics.
+- Text animations.
+- Motion graphics.
 - Promotional video content.
-- Social media video covers.
 
-### 4. Software & Website Development
-
-Developing digital solutions and customized software for practical business requirements.
-
-Services include:
+### 💻 Website & Software Development
 
 - Website development.
 - Custom website functionality.
+- Frontend development.
+- Backend implementation.
 - Business-oriented digital solutions.
 - Web interface development.
-- Frontend and backend implementation.
-- Software customization.
 
-### 5. Data & Analytical Services
-
-Supporting administrative and analytical workflows.
-
-Services include:
+### 📊 Data & Analytical Services
 
 - Professional data entry.
-- Data organization and cleaning.
 - Spreadsheet management.
-- Statistical data analysis.
-- Data reporting.
+- Data cleaning and organization.
+- Statistical analysis.
+- Reporting and documentation.
 - Supply chain-related data management.
 
-**Pricing policy:** Service prices depend on the actual project scope and requirements. Where a confirmed price is unavailable, enquiries are handled through WhatsApp rather than displaying invented prices.
+---
+
+## 🤝 Selected Client Engagements
+
+I have worked on professional engagements involving the following organizations and businesses.
+
+| Client | Engagement |
+|:---|:---|
+| 🏫 Future Shine School | Social Media Marketing & Software Development |
+| 🏢 Lerrey | Social Media Marketing & Software Development |
+| ☕ Rozzey Cafe | Social Media Marketing & Software Development |
+
+> **Transparency:** These engagements are listed according to the confirmed information available. Individual artwork, deliverables, testimonials, and performance results are published only when actual materials are available and approved.
 
 ---
 
-## Selected Client Engagements
+## 🧊 My Creative Portfolio Experience
 
-The following organizations and businesses have confirmed professional engagements.
+The portfolio is built around an immersive 3D water-and-glass visual environment.
 
-| Client | Professional Engagement |
-|---|---|
-| Future Shine School | Social media marketing and software development |
-| Lerrey | Social media marketing and software development |
-| Rozzey Cafe | Social media marketing and software development |
+Rather than relying entirely on static templates, it uses actual Three.js geometry, custom shaders, and interactive rendering.
 
-Each engagement is represented according to the confirmed scope of work.
+<div align="center">
 
-Artwork, screenshots, deliverables, and case studies are published only when the relevant materials are available and approved for presentation.
+  ### 🌊 A Different Kind of Digital Experience
+
+  <img
+    src="https://capsule-render.vercel.app/api?type=rect&color=0:071B33,50:075985,100:7C3AED&height=100&section=header&text=CREATIVITY%20MEETS%20TECHNOLOGY&fontSize=24&fontColor=ffffff"
+    width="100%"
+    alt="Creativity Meets Technology"
+  />
+
+</div>
+
+### ✨ Visual Features
+
+- 🌊 Real-time 3D water simulation.
+- 💎 Procedural glass materials.
+- 🫧 Interactive water ripples.
+- ✨ Floating atmospheric particles.
+- 🌈 Reflections and chromatic effects.
+- 🔮 Glassmorphism interface.
+- 💡 Cinematic lighting.
+- 🖱️ Interactive mouse effects.
+- 📱 Responsive design.
+- ⚡ Performance-aware rendering.
 
 ---
 
-## Technology & Creative Stack
+## ⚙️ Technology Stack
 
-This portfolio uses a lightweight web architecture with a dedicated 3D rendering layer.
+### 🌐 Web Development
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Semantic page structure |
-| CSS3 | Visual design and responsive styling |
-| JavaScript | Application logic and interactions |
-| Three.js | Real-time 3D rendering |
+<div align="center">
+
+  <img src="https://skillicons.dev/icons?i=html,css,js,vite,github,git" alt="Web Development Technologies"/>
+
+</div>
+
+### 🎮 3D Graphics & Rendering
+
+<div align="center">
+
+  <img src="https://skillicons.dev/icons?i=threejs,webgl" alt="3D Graphics Technologies"/>
+
+</div>
+
+### 🧩 Development Technologies
+
+| Technology | Implementation |
+|:---|:---|
+| HTML5 | Semantic document structure |
+| CSS3 | Responsive visual design |
+| JavaScript | Application logic |
+| Three.js | 3D scene rendering |
 | WebGL | GPU-accelerated graphics |
-| GLSL | Custom visual shaders |
-| Vite | Development and production build |
-| GSAP / CSS Animation | Motion and transitions where implemented |
+| GLSL | Custom shaders |
+| Vite | Build and development system |
 | SVG | Scalable visual assets |
-| WebP / AVIF | Optimized image delivery |
+| AVIF / WebP | Optimized images |
 | GitHub Actions | Automated deployment |
 
 ---
 
-## Project Architecture
+## 🫧 3D Water & Glass Engine
+
+The 3D environment is implemented through actual WebGL rendering and custom GLSL shaders.
+
+### 🌊 Water Rendering — `water.js`
+
+- 30 × 30 subdivided plane geometry.
+- Summed sine-wave displacement.
+- Fractal Brownian Motion noise.
+- Surface normal reconstruction.
+- Fresnel reflectivity.
+- Directional specular highlights.
+- Domain-warped caustics.
+- Interactive raycast-based water ripples.
+
+### 💎 Glass Rendering — `glass.js`
+
+- Procedurally displaced icosphere.
+- Three-dimensional fractal noise.
+- Schlick Fresnel reflection.
+- IOR 1.5 refraction model.
+- Chromatic dispersion.
+- Internal caustic effects.
+
+### ✨ Particle Rendering — `particles.js`
+
+- Marine snow-inspired particle environment.
+- GPU-friendly vertex attributes.
+- Multi-scale particle distribution.
+- Reduced CPU overhead.
+
+### 💡 Cinematic Lighting — `beams.js`
+
+- Additive light shafts.
+- Shader-driven shimmer.
+- Atmospheric lighting.
+- Layered depth effects.
+
+### ⚡ Performance Management — `quality.js`
+
+- WebGL capability detection.
+- Device-aware rendering tiers.
+- DPR limitations.
+- Particle and geometry limits.
+- Visibility-based rendering suspension.
+- Reduced-motion support.
+- Graceful fallback for unsupported devices.
+
+Three.js is dynamically imported after the initial page render. If WebGL is unavailable, the website retains its CSS-based visual presentation.
+
+---
+
+## 🤖 Interactive WhatsApp Studio Assistant
+
+The website includes an integrated WhatsApp-style assistant that helps visitors explore services and prepare project enquiries.
+
+**Architecture:** Browser-based, deterministic and rule-based. It is not an external AI model.
+
+### 🧠 Assistant Features
+
+- Service catalogue.
+- Service descriptions.
+- Project enquiry collection.
+- Multi-turn conversation context.
+- English and Roman Urdu support.
+- Common spelling variations.
+- Contextual question matching.
+- Enquiry summaries.
+- WhatsApp message preparation.
+- Quick replies and interactive cards.
+
+### 🗂️ Assistant Architecture
+
+| File | Responsibility |
+|:---|:---|
+| `catalog.js` | Services, offers and project information |
+| `entries.js` | Core knowledge-base entries |
+| `expanded.js` | Language variations and aliases |
+| `index.js` | Knowledge-base indexing |
+| `engine.js` | Text normalization and matching |
+| `flow.js` | Enquiry workflow |
+| `wa.js` | WhatsApp message generation |
+| `ui.js` | Chat interface |
+| `chatbot.css` | Assistant styling |
+
+### 🔐 Privacy & Honest Communication
+
+- No invented prices.
+- No fabricated discounts.
+- No fake guarantees.
+- No false enquiry confirmations.
+- No password or OTP collection.
+- No payment-card collection.
+- No external AI API requirement.
+- No claim of server-side submission.
+
+When a price is unavailable, the assistant displays **Price on request** and provides a WhatsApp enquiry route.
+
+The visitor must manually review and send the prepared WhatsApp message.
+
+---
+
+## 📁 Project Architecture
 
 ```text
 .
@@ -234,9 +380,6 @@ This portfolio uses a lightweight web architecture with a dedicated 3D rendering
 │   └── work/
 │
 ├── scripts/
-│   ├── media manifest generator
-│   ├── project page generator
-│   └── smoke tests
 │
 ├── .github/
 │   └── workflows/
@@ -251,322 +394,65 @@ This portfolio uses a lightweight web architecture with a dedicated 3D rendering
 
 ---
 
-## 3D Water & Glass Rendering Engine
-
-The portfolio's visual environment is powered by actual Three.js geometry and custom GLSL shaders rather than relying entirely on static gradients or decorative CSS effects.
-
-### Water Rendering
-
-`water.js`
-
-- 30 × 30 subdivided plane geometry.
-- Summed sine-wave displacement.
-- Fractal Brownian Motion noise.
-- Surface normal reconstruction using finite differences.
-- Fresnel reflectivity.
-- Directional specular highlights.
-- Domain-warped caustic effects.
-- Interactive water ripples using raycasting.
-
-### Glass Rendering
-
-`glass.js`
-
-- Procedurally displaced icosphere geometry.
-- Three-dimensional fractal noise.
-- Schlick Fresnel reflection.
-- IOR 1.5 refraction model.
-- Chromatic dispersion.
-- Internal caustic effects.
-- Transparent glass-inspired visual materials.
-
-### Particle Environment
-
-`particles.js`
-
-- GPU-friendly particle attributes.
-- Marine snow-inspired floating particles.
-- Multiple particle sizes and motion characteristics.
-- Reduced CPU overhead through vertex attributes.
-
-### Cinematic Lighting
-
-`beams.js`
-
-- Additive light shafts.
-- Shader-driven shimmer.
-- Atmospheric illumination.
-- Layered visual depth.
-
-### Performance Management
-
-`quality.js`
-
-The rendering system uses device-aware quality settings to balance visual fidelity and performance.
-
-The implementation includes:
-
-- WebGL capability detection.
-- Hardware-aware quality tiers.
-- Device pixel ratio limits.
-- Geometry and particle limits.
-- Frame-rate controls.
-- Visibility-based animation suspension.
-- Reduced-motion support.
-- Graceful fallback when WebGL is unavailable.
-
-Three.js is dynamically imported after the initial page render so that the primary content does not depend on the 3D rendering layer.
-
----
-
-## Interactive Portfolio Assistant
-
-The portfolio includes an integrated WhatsApp-style studio assistant designed to help visitors understand available services and prepare project enquiries.
-
-It is a deterministic, browser-based assistant rather than an external AI API integration.
-
-### Assistant Capabilities
-
-- Service catalogue navigation.
-- Service descriptions.
-- Project requirement collection.
-- Enquiry qualification.
-- Multi-turn conversation context.
-- English and Roman Urdu question handling.
-- Common spelling variation handling.
-- Contextual answers.
-- Project enquiry summaries.
-- WhatsApp message generation.
-- Contact and enquiry guidance.
-
-### Internal Architecture
-
-| Component | Responsibility |
-|---|---|
-| `catalog.js` | Services, offers and project information |
-| `entries.js` | Core knowledge-base entries |
-| `expanded.js` | Language variations and aliases |
-| `index.js` | Deduplication and knowledge indexing |
-| `engine.js` | Text normalization and matching |
-| `flow.js` | Enquiry workflow and validation |
-| `wa.js` | WhatsApp URL generation |
-| `ui.js` | Chat interface and interactions |
-
-### Honest Enquiry Handling
-
-The assistant follows explicit information and communication rules:
-
-- No invented prices.
-- No fabricated discounts.
-- No false delivery promises.
-- No invented testimonials.
-- No false project confirmations.
-- No collection of passwords, OTPs, or payment-card details.
-- Unknown service information is directed to WhatsApp.
-
-Where pricing is unavailable, the assistant displays **Price on request**.
-
-The enquiry process prepares a WhatsApp message. The visitor must still review and send that message themselves.
-
-No backend submission or payment confirmation is falsely claimed.
-
----
-
-## Content Integrity & Portfolio Transparency
-
-The project follows a clear content-integrity policy.
-
-- Published artwork represents Zunaira's own work.
-- Stock imagery is not presented as original client work.
-- No fictional clients or testimonials are introduced.
-- No invented business results or marketing statistics are published.
-- Confirmed client engagements are distinguished from unpublished deliverables.
-- Missing video files are not presented as playable videos.
-- Missing social media URLs are not guessed.
-- Unconfirmed prices are not displayed as actual offers.
-
-### Video Content
-
-Where original video files have not yet been supplied, the relevant cards display their available artwork and an explicit source-availability notice.
-
-To publish a video:
-
-1. Add an MP4 or WebM file to `public/videos/`.
-2. Configure its source in `src/components/Videos.js`.
-3. Verify the media path and playback.
-4. Rebuild the production website.
-
-### Client Artwork
-
-Future Shine School and Lerrey engagements are confirmed, but unpublished artwork is not replaced with unrelated imagery.
-
-The same content-integrity principle applies to other client work.
-
----
-
-## Updating Portfolio Content
-
-The website uses centralized content files to reduce duplicated information.
-
-### Profile Information
-
-Edit:
-
-`src/data/profile.js`
-
-This file is the primary source for profile details, contact information, services, and related portfolio content.
-
-### Projects & Artwork
-
-Edit:
-
-`src/data/projects.js`
-
-Add artwork files to:
-
-`public/images/work/`
-
-Generate optimized image manifests:
-
-```bash
-npm run media
-```
-
-### Client Project Pages
-
-Update the project groups and run:
-
-```bash
-npm run projects
-```
-
-The project-page generator creates individual crawlable client pages and updates the sitemap.
-
-### Services, Offers & Pricing
-
-Edit:
-
-`src/chatbot/catalog.js`
-
-This catalogue controls the information used by the assistant and related service presentation.
-
-Set an actual confirmed price where available. Leave the price as `null` when the service requires a quotation.
-
----
-
-## SEO & Search Engine Optimization
-
-The portfolio includes technical SEO elements intended to make its content discoverable and understandable by search engines.
-
-### On-Page SEO
-
-- Unique page titles.
-- Meta descriptions.
-- Canonical URLs.
-- Open Graph metadata.
-- Twitter/X social metadata.
-- Semantic HTML.
-- Descriptive image alt text.
-- Internal navigation.
-- Mobile-friendly presentation.
-
-### Structured Data
-
-The homepage includes structured data for:
-
-- `Person`
-- `WebSite`
-- `CollectionPage`
-
-Individual client project pages use:
-
-- `CreativeWorkSeries`
-
-All structured data must reflect real information and match the visible page content.
-
-### Technical SEO
-
-- `robots.txt`
-- `sitemap.xml`
-- Custom `404.html`
-- Crawlable HTML project pages.
-- Correct GitHub Pages base URL.
-- Optimized images.
-- Responsive layouts.
-- Production build validation.
-
-### Personal Brand Search Intent
-
-The portfolio is designed to establish a consistent professional identity around:
-
-- Zunaira Ali
-- Social Media Marketing
-- Social Media Management
-- Graphic Design
-- Video Editing
-- Content Creation
-- Brand Identity Design
-- Website Development
-
-Search visibility depends on Google's crawling, indexing, relevance, and ranking systems. No particular search position is guaranteed.
-
----
-
-## Local Development
+## 🛠️ Local Development & Installation
 
 ### Requirements
 
-- Node.js.
-- npm.
-- A modern browser with WebGL support for the full 3D experience.
+- Node.js
+- npm
+- Modern web browser
+- WebGL support for the full 3D experience
 
-### Installation
+### 1. Clone Repository
 
 ```bash
-git clone https://github.com/zunairaalifsd/zunairaalifsd.github.io.git
+git clone YOUR_REPOSITORY_URL
+cd YOUR_PROJECT_DIRECTORY
+```
 
-cd zunairaalifsd.github.io
+### 2. Install Dependencies
 
+```bash
 npm install
 ```
 
-### Development Server
+### 3. Start Development Server
 
 ```bash
 npm run dev
 ```
 
-Default development address:
+Local development:
 
 ```text
 http://localhost:5173
 ```
 
-### Production Build
+### 4. Production Build
 
 ```bash
 npm run build
 ```
 
-### Production Preview
+### 5. Production Preview
 
 ```bash
 npm run preview
 ```
 
-### Tests
+### 6. Run Tests
 
 ```bash
 npm test
 ```
 
-### Regenerate Media Manifest
+### 7. Regenerate Media Manifest
 
 ```bash
 npm run media
 ```
 
-### Regenerate Project Pages
+### 8. Regenerate Client Project Pages
 
 ```bash
 npm run projects
@@ -574,27 +460,146 @@ npm run projects
 
 ---
 
-## Automated Deployment
+## 🖼️ Content Management
 
-The portfolio uses GitHub Actions for automated production deployment.
+The project uses centralized content files.
 
-Workflow:
+| Task | File / Location |
+|:---|:---|
+| Update profile | `src/data/profile.js` |
+| Add artwork | `public/images/work/` |
+| Update projects | `src/data/projects.js` |
+| Update assistant services | `src/chatbot/catalog.js` |
+| Update assistant knowledge | `src/chatbot/kb/` |
+| Update videos | `src/components/Videos.js` |
+| Update design | `src/styles/` |
 
-`.github/workflows/deploy.yml`
+### 🎨 Adding New Artwork
 
-Deployment process:
+1. Export the artwork in optimized formats.
+2. Add image derivatives to `public/images/work/`.
+3. Generate the media manifest.
+4. Add the corresponding entry to `src/data/projects.js`.
+5. Rebuild the website.
 
-1. Install project dependencies.
-2. Generate project pages.
-3. Build the production website.
-4. Execute the configured smoke tests.
-5. Publish the production output to GitHub Pages.
+```bash
+npm run media
+npm run build
+```
 
-### GitHub Pages Setup
+### 🎬 Adding Videos
 
-Repository → Settings → Pages → Build and deployment.
+1. Add the actual MP4/WebM source to `public/videos/`.
+2. Configure its source in `src/components/Videos.js`.
+3. Verify the media path.
+4. Test playback.
+5. Rebuild the production website.
 
-Select:
+Unprovided video files are not presented as working players.
+
+---
+
+## 🔎 SEO & Search Engine Optimization
+
+The portfolio includes technical SEO foundations to improve discoverability and search-engine understanding.
+
+### 📌 On-Page SEO
+
+- Unique page titles.
+- Descriptive meta descriptions.
+- Canonical URLs.
+- Semantic HTML.
+- Image alt text.
+- Open Graph metadata.
+- Twitter/X metadata.
+- Crawlable content.
+- Responsive page structure.
+
+### 🧩 Structured Data
+
+Homepage:
+
+- `Person`
+- `WebSite`
+- `CollectionPage`
+
+Project pages:
+
+- `CreativeWorkSeries`
+
+Structured data should always represent real information visible on the website.
+
+### 🌍 Technical SEO
+
+- `robots.txt`
+- `sitemap.xml`
+- Custom `404.html`
+- Individual project pages.
+- Optimized image delivery.
+- Mobile-friendly layout.
+- GitHub Pages deployment configuration.
+- Google Search Console submission readiness.
+
+### 🎯 Professional Search Keywords
+
+The website's content is naturally relevant to:
+
+- Zunaira Ali
+- Social Media Manager
+- Social Media Marketing
+- Social Media Handler
+- Graphic Designer
+- Video Editor
+- Content Creator
+- Brand Identity Designer
+- Website Developer
+
+> Search ranking and indexing are controlled by search engines. Sitemap submission and structured data do not guarantee first-page or first-position rankings.
+
+---
+
+## 🚀 GitHub Actions Deployment
+
+Deployment workflow:
+
+```text
+.github/workflows/deploy.yml
+```
+
+### Deployment Pipeline
+
+```text
+Code Changes
+     |
+     v
+GitHub Repository
+     |
+     v
+Install Dependencies
+     |
+     v
+Generate Project Pages
+     |
+     v
+Production Build
+     |
+     v
+Automated Tests
+     |
+     v
+GitHub Pages Deployment
+     |
+     v
+Live Portfolio
+```
+
+### GitHub Pages Configuration
+
+Go to:
+
+`Repository → Settings → Pages → Build and deployment`
+
+Choose:
 
 **Source: GitHub Actions**
 
@@ -604,77 +609,139 @@ The Vite configuration uses:
 base: '/'
 ```
 
-This configuration is intended for deployment at the GitHub Pages domain root.
+This is appropriate for a GitHub Pages site deployed at the domain root.
 
 ---
 
-## Performance & Quality Verification
+## 📊 Reported Performance & Testing
 
-The following figures are the project's reported verification results, not independent measurements performed by this README.
+The following results were supplied in the project's existing documentation. They are not independent measurements by this README.
 
-| Check | Reported Result |
-|---|---|
+| Metric | Reported Result |
+|:---|---:|
 | Browser console errors | 0 |
 | Failed requests | 0 |
 | CLS | 0.0000 |
 | First Contentful Paint | 640 ms |
 | DOMContentLoaded | 55 ms |
-| Critical JavaScript | 17 kB gzip |
-| Three.js | 117 kB gzip, lazy-loaded |
-| Mobile horizontal overflow | None at 390 px |
-| Automated assertions | 85/85 passing |
-| Production HTTP checks | 37/37 passing |
-| Assistant free-text questions | 75/75 answered |
-| Assistant knowledge-base entries | 991 KB |
+| Critical JS | 17 kB gzip |
+| Three.js | 117 kB gzip |
+| Automated assertions | 85/85 |
+| Production HTTP checks | 37/37 |
+| Assistant free-text questions | 75/75 |
+| Knowledge-base size | 991 KB |
 | Assistant phrasings | 1,296 |
-| Assistant console errors | 0 |
 
-The reported verification also covers:
+### Additional Reported Checks
 
-- Four generated project pages.
+- Four generated client project pages.
 - Custom 404 page.
-- WhatsApp enquiry flow.
-- Duplicate IDs.
-- Missing image alt attributes.
-- Unnamed interactive controls.
-- Heading hierarchy.
-- Responsive layout.
+- Complete WhatsApp enquiry flow.
+- No horizontal overflow at 390 px.
+- Missing alt-text audit.
+- Interactive control accessibility audit.
+- Duplicate ID audit.
+- Heading hierarchy audit.
+- Assistant console-error audit.
 
-For reproducible verification, run the build and test commands against the current repository version before treating these figures as current production results.
-
----
-
-## Contact & Project Enquiries
-
-For professional enquiries, collaborations, creative projects, design requirements, and software development requests:
-
-**Zunaira Ali**
-
-- Email: [alizunaira606@gmail.com](mailto:alizunaira606@gmail.com)
-- WhatsApp: [+92 329 1137241](https://wa.me/923291137241)
-- GitHub: [github.com/zunairaalifsd](https://github.com/zunairaalifsd)
-- Portfolio: [Visit the Live Website](https://alizunaira606-create.github.io/)
-
-Service availability, project scope, pricing, and delivery requirements are discussed individually.
+Re-run the build, browser checks, and tests before treating these results as current.
 
 ---
 
-## Project Philosophy
+## 🛡️ Content Integrity
 
-A digital portfolio should do more than display images and descriptions.
+This portfolio follows a transparent content policy.
 
-It should communicate creative identity, demonstrate real capabilities, present work transparently, and make professional communication straightforward.
+- Original artwork is not replaced with stock imagery.
+- Client engagements are represented accurately.
+- Unavailable artwork is clearly identified.
+- No fabricated testimonials are published.
+- No invented performance metrics are presented.
+- Unconfirmed prices are not advertised.
+- Social media URLs are not guessed.
+- No fake awards or qualifications are introduced.
 
-This project brings together visual design, 3D graphics, web development, and practical business communication in one cohesive digital experience.
-
-**Creative vision meets technical execution.**
+Professional credibility comes from actual work, not decorative numbers.
 
 ---
 
-<p align="center">
-  <strong>ZUNAI​RA ALI</strong>
-  <br>
-  Creative Portfolio • Digital Design • Social Media • Software Development
-  <br><br>
-  <a href="https://alizunaira606-create.github.io/">Explore the Portfolio</a>
-</p>
+## 📬 Contact & Collaboration
+
+<div align="center">
+
+  ### Let's Create Something Meaningful.
+
+  Available contact channels for professional enquiries and project discussions.
+
+  <br/>
+
+  <a href="mailto:alizunaira606@gmail.com">
+    <img src="https://img.shields.io/badge/EMAIL-alizunaira606%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
+  </a>
+
+  <br/><br/>
+
+  <a href="https://wa.me/923291137241">
+    <img src="https://img.shields.io/badge/WHATSAPP-%2B92%20329%201137241-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp"/>
+  </a>
+
+  <br/><br/>
+
+  <a href="https://alizunaira606-create.github.io/">
+    <img src="https://img.shields.io/badge/PORTFOLIO-Explore%20My%20Work-7C3AED?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"/>
+  </a>
+
+</div>
+
+### 💼 Project Enquiries
+
+For project discussions, include:
+
+- Required service.
+- Project description.
+- Business or brand information.
+- Expected deliverables.
+- Reference material, if available.
+- Desired completion timeframe.
+
+Pricing and delivery are discussed according to actual project requirements.
+
+---
+
+## 🌟 Project Philosophy
+
+A portfolio should be more than a collection of images and descriptions.
+
+It should communicate identity, demonstrate genuine capabilities, present creative work transparently, and make professional collaboration straightforward.
+
+This project brings together:
+
+**🎨 Creative Design + 🌊 3D Experiences + 💻 Technology + 📱 Digital Communication**
+
+The goal is to create a distinctive, memorable, and technically thoughtful digital presence.
+
+---
+
+<div align="center">
+
+  <img
+    src="https://capsule-render.vercel.app/api?type=waving&color=0:DB2777,40:7C3AED,75:075985,100:071B33&height=150&section=footer"
+    width="100%"
+    alt="Portfolio Footer"
+  />
+
+  ### ✦ ZUN AIRA ALI ✦
+
+  **Creative Portfolio | Digital Design | Social Media | Software Development**
+
+  <br/>
+
+  <a href="https://alizunaira606-create.github.io/">
+    Explore the Live Portfolio
+  </a>
+
+  <br/><br/>
+
+  <sub>Designed with creativity. Developed with purpose.</sub>
+
+</div>
