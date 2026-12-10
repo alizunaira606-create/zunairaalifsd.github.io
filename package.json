@@ -6,11 +6,12 @@
   "description": "Zunaira Ali \u2014 social media content creator, graphic designer and video editor. 3D water-glass portfolio.",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "node scripts/generate-project-pages.mjs && vite build && node scripts/apply-base-paths.mjs && node scripts/apply-site-origin.mjs",
+    "build": "node scripts/generate-project-pages.mjs && node scripts/generate-sitemap.mjs && vite build && node scripts/apply-base-paths.mjs && node scripts/apply-site-origin.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node scripts/smoke-test.mjs",
     "media": "node scripts/generate-media.mjs",
     "projects": "node scripts/generate-project-pages.mjs",
+    "sitemap": "node scripts/generate-sitemap.mjs",
     "brand": "node scripts/generate-brand.mjs"
   },
   "dependencies": {

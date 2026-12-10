@@ -88,6 +88,21 @@ const buildPage = (group, artwork) => {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${esc(group.name)} — ${esc(group.industry)} project | Zunaira Ali</title>
     <meta name="description" content="${esc(group.summary.slice(0, 155))}" />
+    <meta name="author" content="Zunaira Ali" />
+    <meta
+      name="keywords"
+      content="${esc([
+        group.name,
+        group.industry,
+        `${group.industry} design`,
+        ...(group.tags ?? []),
+        'Zunaira Ali',
+        'Zunaira Ali FSD',
+        'Zeeten',
+        'graphic designer Faisalabad',
+        'creative portfolio Pakistan',
+      ].join(', '))}"
+    />
     <link rel="canonical" href="${SITE}/work/${group.slug}/" />
     <meta name="theme-color" content="#03080d" />
 
@@ -249,40 +264,15 @@ const buildPage = (group, artwork) => {
 fs.mkdirSync(OUT, { recursive: true });
 
 let written = 0;
-const urls = [];
 
 for (const group of groups) {
   const artwork = pieces.filter((p) => p.group === group.tone);
   const dir = path.join(OUT, group.slug);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), buildPage(group, artwork));
-  urls.push(`/work/${group.slug}/`);
   written += 1;
   console.log(`  ✓ work/${group.slug}/  (${artwork.length} pieces)`);
 }
 
-// Regenerate the sitemap so it always lists exactly the pages that exist.
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${SITE}/</loc>
-    <lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-${urls
-  .map(
-    (u) => `  <url>
-    <loc>${SITE}${u}</loc>
-    <lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
-  </url>`
-  )
-  .join('\n')}
-</urlset>
-`;
-fs.writeFileSync(path.join(ROOT, 'public/sitemap.xml'), sitemap);
-
 console.log(`\n${written} project pages written to work/`);
-console.log(`sitemap.xml updated with ${urls.length + 1} URLs`);
+

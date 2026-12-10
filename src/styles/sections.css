@@ -1320,3 +1320,91 @@
     opacity: 0.6;
   }
 }
+
+/* ---------- Search / about block ----------
+   A short, honest summary of who the studio is, for the half-remembered
+   queries ("Zunaira Ali FSD", "menu designer Faisalabad"). Styled to read as a
+   closing note rather than another feature section, so it adds clarity for a
+   visitor and context for a crawler without competing with the work above. */
+.section--seo {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.seo-block {
+  max-width: 62ch;
+  display: grid;
+  gap: 1rem;
+}
+
+.seo-block__copy {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: clamp(0.94rem, 1.5vw, 1.02rem);
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.seo-block__copy strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.seo-block__copy em {
+  color: var(--accent, #6ee7f0);
+  font-style: normal;
+}
+
+/* Visible FAQ mirrors the FAQPage structured data, so what a search engine
+   reads and what a visitor sees are the same thing. */
+.seo-faq {
+  border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  padding-block: 0.85rem;
+}
+
+.seo-faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text);
+  font-size: 0.98rem;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.seo-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.seo-faq summary::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 1.6px solid var(--accent, #6ee7f0);
+  border-bottom: 1.6px solid var(--accent, #6ee7f0);
+  transform: rotate(-45deg);
+  transition: transform 0.25s ease;
+  flex: none;
+}
+
+.seo-faq[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.seo-faq p {
+  margin: 0.6rem 0 0;
+  color: var(--text-dim);
+  font-size: 0.94rem;
+  line-height: 1.7;
+  max-width: 62ch;
+}
+
+.seo-faq a {
+  color: var(--accent, #6ee7f0);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.seo-faq:last-of-type {
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+}
