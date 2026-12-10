@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Glass system — layered translucent surfaces with real depth cues.
+   Each tier uses a different blur/opacity so the page has hierarchy rather
+   than one flat frosted look everywhere.
+   ========================================================================== */
+
+.glass {
+  position: relative;
+  background: var(--glass-1-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+  isolation: isolate;
+}
+
+/* Specular highlight along the top edge of every glass surface. */
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0) 34%, rgba(var(--aqua-rgb), 0.16) 78%, rgba(255, 255, 255, 0.06));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.glass--2 {
+  background: var(--glass-2-bg);
+  border-color: var(--line-strong);
+  box-shadow: var(--glass-shadow-lift);
+}
+
+.glass--3 {
+  background: var(--glass-3-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur-heavy)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur-heavy)) saturate(150%);
+}
+
+/* Soft coloured bloom that sits *behind* a glass element. */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.5;
+}
+
+/* Light sweep used on buttons and cards on hover. */
+.sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sheen::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -80%;
+  width: 55%;
+  height: 220%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+  transform: rotate(14deg) translateX(-30%);
+  transition: transform 900ms var(--ease-out);
+  opacity: 0;
+}
+
+a:hover .sheen::after,
+button:hover .sheen::after,
+.card:hover .sheen::after {
+  transform: rotate(14deg) translateX(320%);
+  opacity: 1;
+}
+
+/* Browsers without backdrop-filter get a solid-enough fallback so contrast
+   never depends on blur support. */
+@supports not ((-webkit-backdrop-filter: blur(4px)) or (backdrop-filter: blur(4px))) {
+  .glass,
+  .glass--2,
+  .glass--3 {
+    background: linear-gradient(155deg, rgba(10, 30, 45, 0.92), rgba(4, 12, 19, 0.95));
+  }
+}

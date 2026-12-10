@@ -1,0 +1,323 @@
+/* ==========================================================================
+   Responsive refinements + motion & contrast preferences.
+   Breakpoints: 1920 / 1440 / 1280 / 1024 / 900 / 768 / 480 / 390 / 360
+   ========================================================================== */
+
+/* ── Large desktop ───────────────────────────────────────────────────────── */
+@media (min-width: 1600px) {
+  :root {
+    --maxw: 1320px;
+    --maxw-wide: 1600px;
+  }
+  .hero__stage {
+    max-width: 680px;
+  }
+}
+
+/* ── Small laptop / large tablet ─────────────────────────────────────────── */
+@media (max-width: 1200px) {
+  .masonry {
+    column-gap: 0.85rem;
+  }
+  .tile {
+    margin-bottom: 0.85rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --section-y: clamp(3.8rem, 8vw, 6.5rem);
+  }
+  .nav__link {
+    padding-inline: 0.62rem;
+    font-size: 0.82rem;
+  }
+  .hero {
+    min-height: auto;
+    padding-top: clamp(6.5rem, 12vh, 8rem);
+  }
+  .hero__title {
+    max-width: 18ch;
+  }
+  .hero__stage {
+    margin-top: 1.2rem;
+  }
+  .contact__grid {
+    gap: 1.6rem;
+  }
+}
+
+/* ── Tablet ──────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .section__head {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+  .section-title {
+    max-width: 24ch;
+  }
+  .client {
+    grid-template-columns: 1fr;
+  }
+  .client--flip .client__copy {
+    order: 0;
+  }
+  .client__art {
+    max-width: 560px;
+  }
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+  .process::before {
+    display: none;
+  }
+}
+
+/* ── Mobile landscape / large phone ──────────────────────────────────────── */
+@media (max-width: 768px) {
+  :root {
+    --fs-hero: clamp(2.5rem, 11.5vw, 4rem);
+    --section-y: clamp(3.4rem, 9vw, 4.6rem);
+    --gutter: clamp(1rem, 4.6vw, 1.6rem);
+  }
+
+  .header {
+    padding-inline: max(0.6rem, env(safe-area-inset-left));
+  }
+  .header__inner {
+    padding: 0.45rem 0.5rem 0.45rem 0.7rem;
+    gap: 0.6rem;
+  }
+  .brand__role {
+    display: none;
+  }
+
+  .hero {
+    padding-top: 6.4rem;
+    padding-bottom: 2.6rem;
+  }
+  .hero__inner {
+    gap: 1.6rem;
+  }
+  .hero__title {
+    max-width: 100%;
+    line-height: 0.98;
+  }
+  .hero__lede {
+    font-size: 0.98rem;
+  }
+  .hero__stage {
+    max-width: 380px;
+    aspect-ratio: 1 / 1.05;
+  }
+  .portrait-ring {
+    width: clamp(170px, 46vw, 240px);
+  }
+  .hero__meta {
+    font-size: 0.7rem;
+    gap: 0.4rem 1rem;
+  }
+
+  .tag,
+  .sat__tag {
+    font-size: 0.48rem;
+  }
+
+  .contact {
+    padding: 1.1rem;
+  }
+  .contact__form-wrap {
+    padding: 1rem;
+  }
+
+  .btn {
+    padding: 0.85rem 1.35rem;
+    font-size: 0.88rem;
+  }
+  .btn-row {
+    gap: 0.55rem;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+  .footer__base {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+  }
+
+  .lightbox__foot {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* ── Small phone ─────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  :root {
+    --fs-h2: clamp(1.7rem, 7.4vw, 2.2rem);
+    --r-lg: 22px;
+    --r-xl: 26px;
+  }
+
+  .eyebrow {
+    font-size: 0.65rem;
+  }
+  .hero__status {
+    font-size: 0.66rem;
+  }
+  .hero__name {
+    font-size: 0.85rem;
+  }
+
+  .filters {
+    width: 100%;
+    border-radius: var(--r-md);
+    padding: 0.35rem;
+  }
+  .filter {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.76rem;
+  }
+
+  .service,
+  .skill-card,
+  .step {
+    padding: 1.15rem;
+  }
+
+  .masonry {
+    columns: 1;
+  }
+  .tile__title {
+    font-size: 1rem;
+  }
+
+  .client {
+    padding: 1.05rem;
+    gap: 1rem;
+  }
+  .client__art {
+    grid-template-columns: 1fr 1fr;
+  }
+  .client__art .art:first-child {
+    grid-row: span 1;
+    grid-column: 1 / -1;
+  }
+  .client__art .art--tall img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .contact__title {
+    font-size: 1.7rem;
+  }
+  .channel__value {
+    font-size: 0.84rem;
+  }
+
+  .loader__title {
+    letter-spacing: 0.24em;
+    font-size: 0.78rem;
+  }
+}
+
+/* ── Very small (360px) ──────────────────────────────────────────────────── */
+@media (max-width: 380px) {
+  :root {
+    --gutter: 0.9rem;
+  }
+  .brand__name {
+    font-size: 0.86rem;
+  }
+  .brand__mark {
+    width: 36px;
+    height: 36px;
+    font-size: 0.78rem;
+  }
+  .hero__title {
+    font-size: 2.32rem;
+  }
+  .btn {
+    width: 100%;
+  }
+  .hero__meta span:last-child {
+    display: none;
+  }
+}
+
+/* ── Wide screens: keep the composition from over-stretching ─────────────── */
+@media (min-width: 1921px) {
+  body {
+    font-size: 1.05rem;
+  }
+  .hero__stage {
+    max-width: 720px;
+  }
+}
+
+/* ── Reduced motion: strip movement, keep every state change instantly ───── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee__track {
+    transform: none !important;
+  }
+  .hero__stage {
+    transform: none !important;
+  }
+  .sat {
+    transform: none !important;
+  }
+}
+
+/* ── Print: a readable, ink-friendly summary of the portfolio ────────────── */
+@media print {
+  #water-stage,
+  .backdrop,
+  .header,
+  .drawer,
+  .loader,
+  .lightbox,
+  .marquee,
+  .scroll-cue {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #111;
+  }
+  .glass,
+  .glass--2,
+  .glass--3 {
+    background: #fff !important;
+    border-color: #ccc !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .section,
+  .hero {
+    padding-block: 1.4rem !important;
+    break-inside: avoid;
+  }
+  .masonry {
+    columns: 3;
+  }
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.7em;
+    color: #555;
+  }
+}
