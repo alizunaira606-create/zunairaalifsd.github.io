@@ -171,4 +171,8 @@ Run against the production build in headless Chromium:
 - Critical JS **17 kB** gzip; three.js (117 kB gzip) lazy-loaded off the critical path
 - No horizontal overflow at 390 px; audited for missing alt text, unnamed controls,
   heading-order jumps and duplicate IDs — all clean
-- `npm test` — 35/35 assertions passing
+- `npm test` — 85/85 assertions passing (site + assistant)
+- On the production build served over HTTP: 37/37 checks, including all four
+  project pages, the custom 404, and a full enquiry through to the WhatsApp link
+- Assistant: 991 KB entries / 1,296 phrasings, 75/75 free-text questions
+  answered, 0 console errors, no numeric price anywhere in a transcript
