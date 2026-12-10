@@ -10,7 +10,7 @@
   <img
     src="https://capsule-render.vercel.app/api?type=waving&color=0:071B33,30:075985,65:6D28D9,100:DB2777&height=230&section=header&text=Zunaira%20Ali&fontSize=65&fontColor=ffffff&fontAlignY=38&desc=CREATIVE%20DESIGNER%20%7C%20DIGITAL%20CREATOR%20%7C%20VIDEO%20EDITOR&descAlignY=60&descSize=15&animation=fadeIn"
     width="100%"
-    alt="Zunaira Ali Creative Portfolio Banner"
+    alt="Zunaira Ali Creative Portfolio Banner" 
   />
 
   <h1>✦ ZUN AIRA ALI ✦</h1>
