@@ -24,7 +24,7 @@ Both are one-time steps. After that every push to `main` deploys automatically.
 3. Then either wait for the push to `main` to trigger the workflow, or run it by
    hand: **Actions → Deploy to GitHub Pages → Run workflow**.
 
-The first successful run prints the live URL, `https://alizunaira606-create.github.io/`,
+The first successful run prints the live URL, `https://zunairaalifsd.github.io/`,
 in the deployment job.
 
 ## What the workflow does
@@ -39,6 +39,6 @@ strips the `assets/` directory.
 ## Checking it yourself
 
 ```bash
-curl -sI https://alizunaira606-create.github.io/ | head -3      # expect HTTP/2 200
-curl -s  https://alizunaira606-create.github.io/ | grep -o '<title>[^<]*'
+curl -sI https://zunairaalifsd.github.io/ | head -3      # expect HTTP/2 200
+curl -s  https://zunairaalifsd.github.io/ | grep -o '<title>[^<]*'
 ```

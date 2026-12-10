@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /*?*
 
-Sitemap: https://alizunaira606-create.github.io/sitemap.xml
+Sitemap: https://zunairaalifsd.github.io/sitemap.xml
