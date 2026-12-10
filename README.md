@@ -1,4 +1,4 @@
-# Zunaira Ali — Creative Portfolio
+# Zunaira Ali Creative Portfolio
 
 A 3D water-glass portfolio for **Zunaira Ali**, social media content creator, graphic
 designer and video editor. Built as a static site and deployed to GitHub Pages at
@@ -51,7 +51,7 @@ npm run projects     # regenerate work/<client>/ pages + sitemap
 The background is real Three.js geometry shaded with hand-written GLSL — not CSS
 gradients pretending to be water.
 
-- **`water.js`** — a 30×30 plane displaced by summed sine waves plus fBm noise.
+- **`water.js`** a 30×30 plane displaced by summed sine waves plus fBm noise.
   The fragment shader rebuilds the surface normal from finite differences, then
   composites Fresnel reflectivity, two directional specular lobes and a
   domain-warped caustic field. Clicking empty space raises a real ripple at the
@@ -84,7 +84,7 @@ These are deliberate, not oversights:
   button that opens nothing. Drop an MP4/WebM into `public/videos/`, set `src` on
   the entry in `src/components/Videos.js`, and the same card becomes a real
   player.
-- **Future Shine School / Lerrey** — the engagements are confirmed, so they are
+- **Future Shine School / Lerrey**  the engagements are confirmed, so they are
   listed with their scope. No artwork has been supplied for publication, so the
   pages say exactly that instead of substituting stock imagery.
 - **Testimonials and statistics** — omitted entirely, because none were supplied.
