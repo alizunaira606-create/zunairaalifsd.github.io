@@ -15,6 +15,7 @@ import './styles/responsive.css';
 import { mountLoader } from './components/Loader.js';
 import { mountNavigation } from './components/Navigation.js';
 import { mountBrand } from './components/Brand.js';
+import { mountPlatformField } from './components/PlatformField.js';
 import { mountHero } from './components/Hero.js';
 import { mountServices, mountSkills, mountProcess, mountClients } from './components/Sections.js';
 import { mountGallery } from './components/Gallery.js';
@@ -29,6 +30,9 @@ const boot = () => {
   const lightbox = createLightbox();
   mountBrand();
   mountNavigation();
+  // Decorative platform drift behind everything. Returns null on a no-op
+  // environment, and nothing below depends on it.
+  mountPlatformField();
   mountHero($('#home'));
   mountServices();
   mountSkills();

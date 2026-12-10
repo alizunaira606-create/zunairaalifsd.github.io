@@ -129,6 +129,51 @@ const connectorMarkup = () =>
     })
   ).join('');
 
+/**
+ * The master mark as the outermost satellite: it orbits the portrait on the
+ * widest ring, with a live connector back to the centre so the brand reads as
+ * part of the same system rather than a sticker in the corner.
+ */
+const markOrbitMarkup = (still = false) => {
+  const radius = 80;
+  const spin = still
+    ? ''
+    : `<animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="42s" repeatCount="indefinite"/>`;
+  const counter = still
+    ? ''
+    : `<animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="42s" repeatCount="indefinite"/>`;
+
+  return `
+    <g class="orb__markorbit">
+      <!-- the connector: centre out to the seal, drawn with a travelling dash -->
+      <g>
+        ${spin}
+        <line class="orb__markwire" x1="100" y1="100" x2="100" y2="${100 - radius}"
+              stroke="url(#wireStroke)" stroke-width="0.6" stroke-opacity="0.4"
+              stroke-dasharray="3 5"/>
+        <circle class="orb__markpacket" cx="100" cy="74" r="1.4" fill="#52E5D0"/>
+      </g>
+      <g>
+        ${spin}
+        <g transform="translate(100 ${100 - radius})">
+          <g>${counter}</g>
+          <g class="orb__markbadge">
+            <!-- badge + mark share one 64-unit coordinate space, so the mark sits
+                 optically centred with a consistent 6-unit margin. -->
+            <circle r="13.6" fill="#04121c" fill-opacity="0.94"
+                    stroke="url(#orbitStroke)" stroke-width="0.7"/>
+            <g transform="translate(-11 -11) scale(0.344)">
+              <!-- explicit width/height: a nested <svg> without them defaults to
+                   the whole 200-unit viewport, which blew the mark up and pushed
+                   it off-centre. -->
+              ${markSvg({ id: 'orbit', size: 64, mono: false })}
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>`;
+};
+
 export function mountLoader({ onComplete } = {}) {
   const still =
     typeof window.matchMedia === 'function' &&
@@ -173,6 +218,7 @@ export function mountLoader({ onComplete } = {}) {
 
           ${connectorMarkup()}
           ${ringMarkup(still)}
+          ${markOrbitMarkup(still)}
 
           <!-- portrait inside the aperture -->
           <g class="orb__portrait" clip-path="url(#portraitClip)">
@@ -184,8 +230,6 @@ export function mountLoader({ onComplete } = {}) {
           </g>
         </svg>
 
-        <!-- the master mark, sat on the aperture as a small seal -->
-        <span class="loader__seal">${markSvg({ id: 'loader', size: 40, title: '' })}</span>
       </div>
 
       <div class="loader__wordmark">

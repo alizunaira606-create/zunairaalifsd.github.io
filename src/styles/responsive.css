@@ -321,3 +321,12 @@
     color: #555;
   }
 }
+
+/* ── Floating platform field ────────────────────────────────────────────────
+   On phones the page is dense with type; glyphs behind it would only add noise,
+   and the extra animated layers cost more than they give back. */
+@media (max-width: 700px) {
+  .platform-field {
+    display: none;
+  }
+}
