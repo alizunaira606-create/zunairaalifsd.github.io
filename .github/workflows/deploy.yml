@@ -82,6 +82,10 @@ jobs:
         run: npm run build
 
       - name: Verify the boot smoke test
+        # The test resolves <img src> against dist/, so it needs to know which
+        # base the build was rooted at.
+        env:
+          BASE_PATH: ${{ steps.base.outputs.path }}
         run: node scripts/smoke-test.mjs
 
       # enablement: true switches the Pages source to "GitHub Actions" on the
