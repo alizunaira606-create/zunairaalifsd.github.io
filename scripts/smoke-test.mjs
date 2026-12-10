@@ -138,6 +138,45 @@ scanForStaleOrigins(DIST);
 check('canonical URL is absolute https', /^https:\/\/[^/]+\/$/.test(canonicalHref), canonicalHref);
 check('no build file points at a retired domain', staleRefs.length === 0, staleRefs.slice(0, 3).join(' | '));
 
+// ── Sitemap ───────────────────────────────────────────────────────────────
+// Google will not index a sitemap it cannot read, and it reports that as a
+// single opaque "could not be read" error. The three causes we can actually
+// break are: the file is missing or not valid XML, a <loc> sits on a host other
+// than the canonical one, or a <loc> points at a page that is not in the build.
+const sitemapPath = path.join(DIST, 'sitemap.xml');
+const sitemapRaw = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, 'utf8') : '';
+
+const sitemapLocs = [...sitemapRaw.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+const canonicalOrigin = /^(https:\/\/[^/]+)\//.exec(canonicalHref)?.[1] ?? '';
+const canonicalPath = canonicalHref.slice(canonicalOrigin.length) || '/';
+
+check('sitemap.xml exists', sitemapRaw.length > 0);
+check(
+  'sitemap.xml is well-formed and declares the sitemap namespace',
+  sitemapRaw.startsWith('<?xml') &&
+    sitemapRaw.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"') &&
+    sitemapRaw.trimEnd().endsWith('</urlset>') &&
+    (sitemapRaw.match(/<url>/g) ?? []).length === (sitemapRaw.match(/<\/url>/g) ?? []).length,
+  `${sitemapLocs.length} urls`,
+);
+check('sitemap has at least one url', sitemapLocs.length >= 1);
+check(
+  'every sitemap url is absolute https on the canonical host',
+  sitemapLocs.length > 0 && sitemapLocs.every((loc) => loc.startsWith(`${canonicalOrigin}${canonicalPath}`)),
+  sitemapLocs.find((loc) => !loc.startsWith(`${canonicalOrigin}${canonicalPath}`)) ?? '',
+);
+check('sitemap urls are unique', new Set(sitemapLocs).size === sitemapLocs.length);
+
+// Every advertised page must actually exist in the build, at the path the URL
+// claims — a sitemap full of 404s is worse than no sitemap.
+const missingPages = sitemapLocs
+  .map((loc) => loc.slice(canonicalOrigin.length))
+  .filter((p) => {
+    const rel = p.replace(/^\//, '');
+    return !fs.existsSync(path.join(DIST, rel, 'index.html')) && !fs.existsSync(path.join(DIST, rel));
+  });
+check('every sitemap url resolves to a built page', missingPages.length === 0, missingPages.slice(0, 3).join(' | '));
+
 // ── Structure ─────────────────────────────────────────────────────────────
 check('single <h1>', qa('h1').length === 1, `found ${qa('h1').length}`);
 check('primary nav rendered', qa('[data-nav-link]').length === 7, `${qa('[data-nav-link]').length} links`);
