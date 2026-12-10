@@ -19,7 +19,7 @@ export function mountBrand() {
   // Any plain <img data-brand-img> gets the same asset, for contexts that need
   // a real image element (print, email, structured-data thumbnails).
   Array.from(document.querySelectorAll('[data-brand-img]')).forEach((img) => {
-    img.src = '/brand/mark.svg';
+    img.src = `${import.meta.env.BASE_URL}brand/mark.svg`;
   });
 
   return { plates: plates.length };

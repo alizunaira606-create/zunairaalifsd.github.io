@@ -238,11 +238,15 @@ check(
 );
 
 // ── Assets referenced exist on disk ──────────────────────────────────────
+// The build may be rooted at "/" (user site) or at a project sub-path, so strip
+// whichever base this build used before looking on disk.
+const basePath = (process.env.BASE_PATH ?? '/').replace(/\/*$/, '/');
 const missing = [];
 qa('img[src]').forEach((img) => {
   const src = img.getAttribute('src');
   if (!src || src.startsWith('data:')) return;
-  const rel = decodeURI(src.replace(/^\//, ''));
+  let rel = decodeURI(src.replace(/^\//, ''));
+  if (basePath !== '/' && rel.startsWith(basePath.slice(1))) rel = rel.slice(basePath.length - 1);
   if (!fs.existsSync(path.join(DIST, rel))) missing.push(src);
 });
 check('every rendered <img> resolves on disk', missing.length === 0, missing.slice(0, 4).join(', '));

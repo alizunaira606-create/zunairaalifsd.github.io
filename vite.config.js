@@ -3,11 +3,15 @@ import { defineConfig } from 'vite';
 /**
  * GitHub Pages user site: https://zunairaalifsd.github.io/
  * The repository is a *user* site served from the domain root, so the base is "/".
- * All runtime asset URLs go through import.meta.env.BASE_URL so the bundle would
- * keep working if the site were ever moved to a project sub-path.
+ * All runtime asset URLs go through import.meta.env.BASE_URL so the bundle keeps
+ * working if the site is ever served from a project sub-path
+ * (`BASE_PATH=/repo/ npm run build`). GitHub Pages itself decides which of the
+ * two it uses, so both builds have to be correct.
  */
+const base = process.env.BASE_PATH?.replace(/\/*$/, '/') || '/';
+
 export default defineConfig({
-  base: '/',
+  base,
   build: {
     target: 'es2020',
     // The chatbot's styles live with its lazily imported module rather than on

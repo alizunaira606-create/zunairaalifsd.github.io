@@ -22,6 +22,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public/work');
 const SITE = profile.siteUrl.replace(/\/$/, '');
 
+// Asset/root links inside the generated pages follow the same base as the app,
+// so these pages keep working if Pages serves the site from a project sub-path.
+const BASE = process.env.BASE_PATH?.replace(/\/*$/, '/') || '/';
+
 const esc = (s) =>
   String(s)
     .replace(/&/g, '&amp;')
@@ -30,7 +34,7 @@ const esc = (s) =>
     .replace(/"/g, '&quot;');
 
 const srcset = (slug) =>
-  media[slug].widths.map((w) => `/images/work/${slug}-${w}.webp ${w}w`).join(', ');
+  media[slug].widths.map((w) => `${BASE}images/work/${slug}-${w}.webp ${w}w`).join(', ');
 
 const buildPage = (group, artwork) => {
   const hero = artwork[0];
@@ -42,7 +46,7 @@ const buildPage = (group, artwork) => {
       if (!asset) return '';
       return `
         <figure class="piece">
-          <img src="/images/work/${piece.slug}-${asset.widths[1] ?? asset.widths[0]}.webp"
+          <img src="${BASE}images/work/${piece.slug}-${asset.widths[1] ?? asset.widths[0]}.webp"
                srcset="${srcset(piece.slug)}"
                sizes="(max-width: 700px) 92vw, 44vw"
                width="${asset.w}" height="${asset.h}"
@@ -94,7 +98,7 @@ const buildPage = (group, artwork) => {
     ${heroAsset ? `<meta property="og:image" content="${SITE}/images/work/${hero.slug}-${heroAsset.widths[0]}.webp" />` : ''}
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="${BASE}favicon.svg" type="image/svg+xml" />
     <script type="application/ld+json">${JSON.stringify(structured)}</script>
 
     <style>
@@ -185,7 +189,7 @@ const buildPage = (group, artwork) => {
   <body>
     <div class="top">
       <div class="wrap top__in">
-        <a class="brand" href="/"><span class="mark" aria-hidden="true">ZA</span> Zunaira Ali</a>
+        <a class="brand" href="${BASE}"><span class="mark" aria-hidden="true">ZA</span> Zunaira Ali</a>
         <a class="btn btn--primary" href="${whatsappLink(defaultWhatsAppMessage)}" target="_blank" rel="noopener noreferrer">Discuss a project</a>
       </div>
     </div>
@@ -221,9 +225,9 @@ const buildPage = (group, artwork) => {
           what will work.
         </p>
         <div class="row">
-          <a class="btn btn--primary" href="/#contact">Start a conversation</a>
-          <a class="btn" href="/#work">See all selected work</a>
-          <a class="btn" href="/">Back to the portfolio</a>
+          <a class="btn btn--primary" href="${BASE}#contact">Start a conversation</a>
+          <a class="btn" href="${BASE}#work">See all selected work</a>
+          <a class="btn" href="${BASE}">Back to the portfolio</a>
         </div>
       </section>
     </main>
