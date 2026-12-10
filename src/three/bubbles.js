@@ -81,6 +81,31 @@ function makeOrbTexture() {
   return tex;
 }
 
+/** A thin shockwave ring, used for the shell a popped bubble leaves behind. */
+function makeRingTexture() {
+  const size = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const r = size / 2;
+  const g = ctx.createRadialGradient(r, r, r * 0.55, r, r, r);
+  g.addColorStop(0.0, 'rgba(255,255,255,0)');
+  g.addColorStop(0.62, 'rgba(255,255,255,0.06)');
+  g.addColorStop(0.86, 'rgba(255,255,255,0.85)');
+  g.addColorStop(0.94, 'rgba(255,255,255,0.55)');
+  g.addColorStop(1.0, 'rgba(255,255,255,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(r, r, r, 0, Math.PI * 2);
+  ctx.fill();
+  const tex = new CanvasTexture(canvas);
+  tex.minFilter = LinearFilter;
+  tex.magFilter = LinearFilter;
+  tex.needsUpdate = true;
+  return tex;
+}
+
 export function createBubbles({ count = 14 } = {}) {
   const n = Math.max(1, Math.min(count, MAX_BUBBLES));
   const drops = n * DROPS_PER_BURST;
@@ -116,28 +141,35 @@ export function createBubbles({ count = 14 } = {}) {
   const color = new Float32Array(total * 3);
   const size = new Float32Array(total);
   const alpha = new Float32Array(total);
+  // 0 = soft orb sprite, 1 = shockwave ring. Lets one draw call cover both.
+  const ringness = new Float32Array(total);
 
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new BufferAttribute(position, 3));
   geometry.setAttribute('aColor', new BufferAttribute(color, 3));
   geometry.setAttribute('aSize', new BufferAttribute(size, 1));
   geometry.setAttribute('aAlpha', new BufferAttribute(alpha, 1));
+  geometry.setAttribute('aRing', new BufferAttribute(ringness, 1));
 
   const material = new ShaderMaterial({
     uniforms: {
       uMap: { value: makeOrbTexture() },
+      uRingMap: { value: makeRingTexture() },
       uScale: { value: 600 },
     },
     vertexShader: /* glsl */ `
       attribute vec3 aColor;
       attribute float aSize;
       attribute float aAlpha;
+      attribute float aRing;
       uniform float uScale;
       varying vec3 vColor;
       varying float vAlpha;
+      varying float vRing;
       void main() {
         vColor = aColor;
         vAlpha = aAlpha;
+        vRing = aRing;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
         gl_PointSize = aSize * uScale / max(-mv.z, 0.001);
         gl_Position = projectionMatrix * mv;
@@ -145,13 +177,20 @@ export function createBubbles({ count = 14 } = {}) {
     `,
     fragmentShader: /* glsl */ `
       uniform sampler2D uMap;
+      uniform sampler2D uRingMap;
       varying vec3 vColor;
       varying float vAlpha;
+      varying float vRing;
       void main() {
-        vec4 tex = texture2D(uMap, gl_PointCoord);
-        float a = tex.a * vAlpha;
-        if (a < 0.004) discard;
-        gl_FragColor = vec4(vColor * tex.rgb * a, a);
+        vec4 orb = texture2D(uMap, gl_PointCoord);
+        vec4 ring = texture2D(uRingMap, gl_PointCoord);
+        float mask = mix(orb.a, ring.a, vRing);
+        float lum = mix(orb.r, ring.r, vRing);
+        float a = mask * vAlpha;
+        // Additive blending: colour carries the energy, so the orb reads as light
+        // in water and the ring reads as a shockwave rather than a grey circle.
+        if (a < 0.003) discard;
+        gl_FragColor = vec4(vColor * lum * a * 1.9, a);
       }
     `,
     transparent: true,
@@ -191,7 +230,7 @@ export function createBubbles({ count = 14 } = {}) {
     for (let d = 0; d < DROPS_PER_BURST; d += 1) {
       const drop = droplets[index * DROPS_PER_BURST + d];
       const angle = (d / DROPS_PER_BURST) * Math.PI * 2 + rand(-0.18, 0.18);
-      const speed = rand(0.35, 1.0) * (bubble.r / 0.2);
+      const speed = rand(0.55, 1.5) * (bubble.r / 0.2);
       drop.live = true;
       drop.x = bubble.x;
       drop.y = bubble.y;
@@ -234,7 +273,7 @@ export function createBubbles({ count = 14 } = {}) {
   const tmp = new Color();
   const WHITE = new Color('#ffffff');
 
-  const write = (index, x, y, z, c, s, a) => {
+  const write = (index, x, y, z, c, s, a, ring = 0) => {
     const o = index * 3;
     position[o] = x;
     position[o + 1] = y;
@@ -244,6 +283,7 @@ export function createBubbles({ count = 14 } = {}) {
     color[o + 2] = c.b;
     size[index] = s;
     alpha[index] = a;
+    ringness[index] = ring;
   };
 
   const update = (elapsed, dt = 1 / 60) => {
@@ -254,7 +294,7 @@ export function createBubbles({ count = 14 } = {}) {
 
       if (b.alive) {
         b.born += dt;
-        b.alpha = Math.min(b.alpha + dt * 1.6, 1) * (1 - Math.exp(-b.born * 2.2));
+        b.alpha = Math.min(b.alpha + dt * 1.8, 1) * (1 - Math.exp(-b.born * 2.4));
         b.y += b.vy * dt;
         b.x += Math.sin(elapsed * b.sway + b.phase) * 0.0015 * dt * 60;
 
@@ -277,10 +317,10 @@ export function createBubbles({ count = 14 } = {}) {
 
       if (b.alive) {
         // body — a translucent glass orb
-        write(BODY + i, b.x, b.y, b.z, b.tint, b.r * 2.0, b.alpha * 0.8);
+        write(BODY + i, b.x, b.y, b.z, b.tint, b.r * 3.4, b.alpha * 1.0);
         // specular highlight riding the upper-left rim
         tmp.copy(b.tint).lerp(WHITE, 0.72);
-        write(HILIGHT + i, b.x - b.r * 0.42, b.y + b.r * 0.42, b.z + 0.02, tmp, b.r * 0.5, b.alpha * 0.9);
+        write(HILIGHT + i, b.x - b.r * 0.5, b.y + b.r * 0.5, b.z + 0.02, tmp, b.r * 0.9, b.alpha * 0.9);
       } else {
         write(BODY + i, 0, 0, -99, b.tint, 0, 0);
         write(HILIGHT + i, 0, 0, -99, b.tint, 0, 0);
@@ -295,8 +335,17 @@ export function createBubbles({ count = 14 } = {}) {
           shell.live = false;
           write(SHELL + i, 0, 0, -99, shell.c, 0, 0);
         } else {
-          const grow = 1 + t * 2.6;
-          write(SHELL + i, shell.x, shell.y, shell.z, shell.c, shell.r * 2.0 * grow, Math.pow(1 - t, 1.7) * 0.5);
+          const grow = 1 + t * 3.4;
+          write(
+            SHELL + i,
+            shell.x,
+            shell.y,
+            shell.z,
+            shell.c,
+            shell.r * 4.6 * grow,
+            Math.pow(1 - t, 1.5) * 0.85,
+            1
+          );
         }
       } else {
         write(SHELL + i, 0, 0, -99, shell.c, 0, 0);
@@ -324,13 +373,14 @@ export function createBubbles({ count = 14 } = {}) {
       d.x += d.vx * dt;
       d.y += d.vy * dt;
       const fade = Math.pow(1 - d.life / d.max, 1.4);
-      write(idx, d.x, d.y, d.z, d.c, 0.045, fade * 0.95);
+      write(idx, d.x, d.y, d.z, d.c, 0.085, fade * 1.0);
     }
 
     geometry.attributes.position.needsUpdate = true;
     geometry.attributes.aColor.needsUpdate = true;
     geometry.attributes.aSize.needsUpdate = true;
     geometry.attributes.aAlpha.needsUpdate = true;
+    geometry.attributes.aRing.needsUpdate = true;
   };
 
   return {
@@ -395,6 +445,7 @@ export function createBubbles({ count = 14 } = {}) {
     dispose() {
       geometry.dispose();
       material.uniforms.uMap.value?.dispose();
+      material.uniforms.uRingMap.value?.dispose();
       material.dispose();
     },
   };
