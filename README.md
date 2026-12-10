@@ -48,7 +48,7 @@ npm run projects     # regenerate work/<client>/ pages + sitemap
 
 ## The 3D layer
 
-The background is real Three.js geometry shaded with hand-written GLSL — not CSS
+The background is real Three.js geometry shaded with hand-written GLSL  not CSS
 gradients pretending to be water.
 
 - **`water.js`** a 30×30 plane displaced by summed sine waves plus fBm noise.
@@ -56,12 +56,12 @@ gradients pretending to be water.
   composites Fresnel reflectivity, two directional specular lobes and a
   domain-warped caustic field. Clicking empty space raises a real ripple at the
   point where the ray hits the plane.
-- **`glass.js`** — an icosphere displaced by 3D fBm. The shader does Schlick
+- **`glass.js`**  an icosphere displaced by 3D fBm. The shader does Schlick
   Fresnel at IOR 1.5, a refracted-transmission lookup, chromatic dispersion
   confined to the silhouette, and an internal caustic pool.
-- **`particles.js`** — marine snow; every per-particle property is a vertex
+- **`particles.js`**  marine snow; every per-particle property is a vertex
   attribute, so the CPU never touches the buffer after setup.
-- **`beams.js`** — additive light shafts with shader-driven shimmer.
+- **`beams.js`**  additive light shafts with shader-driven shimmer.
 
 **Performance guards** (`three/quality.js`): devices are tiered high/medium/low by
 WebGL support, core count, memory and pointer type; each tier caps DPR, geometry
@@ -71,7 +71,7 @@ competes with body copy. `prefers-reduced-motion` drops to the low tier.
 
 **Graceful degradation:** three.js is a *dynamic* import after first paint. If
 WebGL is missing or the import fails, the canvas is removed and the CSS backdrop
-carries the visual identity — the site is fully usable with no 3D at all.
+carries the visual identity the site is fully usable with no 3D at all.
 
 ---
 
@@ -79,7 +79,7 @@ carries the visual identity — the site is fully usable with no 3D at all.
 
 These are deliberate, not oversights:
 
-- **Videos** — no edited video files have been supplied yet. Each card shows the
+- **Videos** no edited video files have been supplied yet. Each card shows the
   real poster artwork plus an explicit "awaiting source" note. There is no play
   button that opens nothing. Drop an MP4/WebM into `public/videos/`, set `src` on
   the entry in `src/components/Videos.js`, and the same card becomes a real
@@ -87,11 +87,11 @@ These are deliberate, not oversights:
 - **Future Shine School / Lerrey**  the engagements are confirmed, so they are
   listed with their scope. No artwork has been supplied for publication, so the
   pages say exactly that instead of substituting stock imagery.
-- **Testimonials and statistics** — omitted entirely, because none were supplied.
+- **Testimonials and statistics** omitted entirely, because none were supplied.
   There are no invented performance metrics, awards or ratings anywhere.
-- **Social handles** — Instagram/Facebook URLs were not provided, so those links
+- **Social handles** Instagram/Facebook URLs were not provided, so those links
   are absent rather than guessed.
-- **Contact form** — GitHub Pages is static, so the form composes a message and
+- **Contact form** GitHub Pages is static, so the form composes a message and
   opens WhatsApp or the visitor's mail client. It never claims a server received
   anything.
 
