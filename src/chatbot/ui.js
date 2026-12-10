@@ -928,7 +928,13 @@ export function mountChatbot(root = document.querySelector('#site-chatbot')) {
             : state.ctx.serviceId,
     };
 
-    const answer = typeof entry.answer === 'function' ? entry.answer() : entry.answer;
+    // A KB row must never be able to break the conversation.
+    let answer;
+    try {
+      answer = typeof entry.answer === 'function' ? entry.answer() : entry.answer;
+    } catch {
+      answer = 'I could not load that answer. Zunaira can help directly on WhatsApp.';
+    }
 
     // Categories where an honest answer is "ask Zunaira" always carry a real
     // WhatsApp button, not just a chip — the requirement is a CTA next to every

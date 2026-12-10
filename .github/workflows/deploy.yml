@@ -1,7 +1,9 @@
 name: Deploy to GitHub Pages
 
 # Builds the Vite bundle and publishes dist/ with GitHub's official Pages actions.
-# Requires Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# `enablement: true` below switches the Pages source to "GitHub Actions" on the
+# first run, so no manual settings step is required. If the repository's Pages
+# site has never been created, this workflow creates it.
 
 on:
   push:
@@ -48,8 +50,12 @@ jobs:
       - name: Verify the boot smoke test
         run: node scripts/smoke-test.mjs
 
+      # Enables Pages with "GitHub Actions" as the source if it is not already
+      # enabled, so the first push deploys without a manual settings step.
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
