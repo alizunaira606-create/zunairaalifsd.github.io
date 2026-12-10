@@ -85,7 +85,24 @@ const boot = () => {
 
   // Wait for the browser to be idle so the scene never competes with the first
   // paint, then give it a frame to settle before the geometry is built.
+  const canRender3D = () => {
+    try {
+      const probe = document.createElement('canvas');
+      const gl = probe.getContext('webgl2') || probe.getContext('webgl');
+      if (!gl) return false;
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
   const scheduleScene = () => {
+    if (!canRender3D()) {
+      canvas.remove();
+      document.documentElement.dataset.webgl = 'off';
+      return;
+    }
     const kick = () => requestAnimationFrame(() => startScene());
     if ('requestIdleCallback' in window) window.requestIdleCallback(kick, { timeout: 2500 });
     else window.setTimeout(kick, 600);
