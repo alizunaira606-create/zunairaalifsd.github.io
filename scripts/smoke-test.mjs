@@ -467,6 +467,18 @@ if (typeof mountChatbot === 'function') {
   await ask('<img src=x onerror=alert(1)> hello');
   check('markup in user input is not executed', log.querySelectorAll('img[onerror]').length === 0);
 
+  // A message typed while the assistant is still replying must not be lost.
+  input.value = 'and the price?';
+  host.querySelector('.cb__composer').dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
+  input.value = 'show me your portfolio';
+  host.querySelector('.cb__composer').dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
+  await new Promise((r) => setTimeout(r, 1800));
+  const queued = host.querySelector('.cb__body').textContent;
+  check(
+    'a message sent mid-reply is queued, not dropped',
+    queued.includes('show me your portfolio') && queued.includes('and the price?')
+  );
+
   await ask('asdfghjkl qwerty');
   check('unknown question offers an honest handover', /don't have a verified answer/i.test(log.textContent));
 

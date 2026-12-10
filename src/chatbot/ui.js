@@ -191,6 +191,7 @@ export function mountChatbot(root = document.querySelector('#site-chatbot')) {
     ctx: { lastId: null, cat: null, serviceId: null },
     form: null, // null | { session }
     reviewed: false,
+    queue: [], // messages typed while the assistant is still replying
   };
 
   const copy = () => COPY[state.lang];
@@ -336,6 +337,16 @@ export function mountChatbot(root = document.querySelector('#site-chatbot')) {
   };
 
   /** Respond after a short, honest "typing" pause. */
+  /**
+   * Anything sent while the assistant is still composing is queued rather than
+   * dropped. Dropping it silently was a real bug: a quick typist lost messages.
+   */
+  const drainQueue = () => {
+    if (state.busy || !state.queue.length) return;
+    const next = state.queue.shift();
+    window.setTimeout(() => handleUserInput(next), 0);
+  };
+
   const respond = (payload, { delay = 380 } = {}) => {
     state.busy = true;
     setBusy(true);
@@ -345,6 +356,7 @@ export function mountChatbot(root = document.querySelector('#site-chatbot')) {
       state.busy = false;
       setBusy(false);
       renderReply(payload);
+      drainQueue();
     }, Math.min(delay, 900));
   };
 
@@ -880,16 +892,24 @@ export function mountChatbot(root = document.querySelector('#site-chatbot')) {
 
   const handleUserInput = (raw) => {
     const text = String(raw ?? '').slice(0, MAX_INPUT).trim();
-    if (!text || state.busy) return;
+    if (!text) return;
 
+    // Show the message straight away, then wait a turn if the assistant is busy.
     addUserMessage(text);
     input.value = '';
     autoGrow();
+
+    if (state.busy) {
+      state.queue.push(text);
+      return;
+    }
+
     setBusy(true);
 
     if (runCommand(text)) {
       state.busy = false;
       setBusy(false);
+      drainQueue();
       return;
     }
 
@@ -928,7 +948,13 @@ export function mountChatbot(root = document.querySelector('#site-chatbot')) {
             : state.ctx.serviceId,
     };
 
-    const answer = typeof entry.answer === 'function' ? entry.answer() : entry.answer;
+    // A KB row must never be able to break the conversation.
+    let answer;
+    try {
+      answer = typeof entry.answer === 'function' ? entry.answer() : entry.answer;
+    } catch {
+      answer = 'I could not load that answer. Zunaira can help directly on WhatsApp.';
+    }
 
     // Categories where an honest answer is "ask Zunaira" always carry a real
     // WhatsApp button, not just a chip — the requirement is a CTA next to every
@@ -1037,6 +1063,7 @@ export function mountChatbot(root = document.querySelector('#site-chatbot')) {
     endForm();
     state.ctx = { lastId: null, cat: null, serviceId: null };
     state.busy = false;
+    state.queue = [];
     setBusy(false);
     renderWelcome();
     try {
