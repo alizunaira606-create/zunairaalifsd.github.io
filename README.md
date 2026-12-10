@@ -21,7 +21,7 @@
 
   <br/>
 
-  <a href="https://alizunaira606-create.github.io/">
+  <a href="https://zunairaalifsd.github.io/">
     <img src="https://img.shields.io/badge/🌐_LIVE_PORTFOLIO-Visit_Website-0891B2?style=for-the-badge&logoColor=white" alt="Live Portfolio"/>
   </a>
   <a href="mailto:alizunaira606@gmail.com">
@@ -687,7 +687,7 @@ Professional credibility comes from actual work, not decorative numbers.
 
   <br/><br/>
 
-  <a href="https://alizunaira606-create.github.io/">
+  <a href="https://zunairaalifsd.github.io/">
     <img src="https://img.shields.io/badge/PORTFOLIO-Explore%20My%20Work-7C3AED?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"/>
   </a>
 
@@ -736,7 +736,7 @@ The goal is to create a distinctive, memorable, and technically thoughtful digit
 
   <br/>
 
-  <a href="https://alizunaira606-create.github.io/">
+  <a href="https://zunairaalifsd.github.io/">
     Explore the Live Portfolio
   </a>
 
