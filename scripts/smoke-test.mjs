@@ -113,6 +113,31 @@ const check = (name, pass, detail = '') => checks.push({ name, pass, detail });
 const q = (sel) => document.querySelector(sel);
 const qa = (sel) => [...document.querySelectorAll(sel)];
 
+// ── Deployment address ────────────────────────────────────────────────────
+// The project has moved host twice, and each move left the built pages
+// advertising a domain that no longer served them. Those dead URLs are invisible
+// to a browser (nothing 404s locally), but they are exactly what a search engine
+// indexes. Absorb every previous origin so a stale one can never ship again.
+const DEAD_ORIGINS = ['https://alizunaira606-create.github.io', 'https://zunairaalifsd.github.io/zunairaalifsd'];
+const builtHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
+const canonicalHref = /<link[^>]+rel="canonical"[^>]+href="([^"]+)"/i.exec(builtHtml)?.[1] ?? '';
+const staleRefs = [];
+const scanForStaleOrigins = (dir) => {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) { scanForStaleOrigins(full); continue; }
+    if (!/\.(html|xml|txt|webmanifest|json)$/.test(entry.name)) continue;
+    const text = fs.readFileSync(full, 'utf8');
+    for (const origin of DEAD_ORIGINS) {
+      if (text.includes(origin)) staleRefs.push(`${path.relative(DIST, full)} → ${origin}`);
+    }
+  }
+};
+scanForStaleOrigins(DIST);
+
+check('canonical URL is absolute https', /^https:\/\/[^/]+\/$/.test(canonicalHref), canonicalHref);
+check('no build file points at a retired domain', staleRefs.length === 0, staleRefs.slice(0, 3).join(' | '));
+
 // ── Structure ─────────────────────────────────────────────────────────────
 check('single <h1>', qa('h1').length === 1, `found ${qa('h1').length}`);
 check('primary nav rendered', qa('[data-nav-link]').length === 7, `${qa('[data-nav-link]').length} links`);
