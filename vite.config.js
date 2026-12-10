@@ -10,7 +10,9 @@ export default defineConfig({
   base: '/',
   build: {
     target: 'es2020',
-    cssCodeSplit: false,
+    // The chatbot's styles live with its lazily imported module rather than on
+    // the critical path, so CSS is split per async chunk.
+    cssCodeSplit: true,
     assetsInlineLimit: 0,
     sourcemap: false,
     rollupOptions: {

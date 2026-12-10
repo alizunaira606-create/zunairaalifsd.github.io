@@ -125,6 +125,33 @@ const boot = () => {
     },
   });
 
+  // ── Chatbot ─────────────────────────────────────────────────────────────
+  // Loaded after first paint, exactly like the 3D scene: the assistant is a
+  // secondary surface, so its bundle (and its ~1 000-entry knowledge base) must
+  // never delay content. If it fails to load, the site is completely unaffected.
+  const mountAssistant = async () => {
+    const host = $('#site-chatbot');
+    if (!host) return;
+    try {
+      const { mountChatbot } = await import('./chatbot/ui.js');
+      window.__chatbot = mountChatbot(host);
+    } catch (error) {
+      // Leave the plain WhatsApp link in the footer as the fallback route.
+      host.remove();
+      console.warn('[portfolio] assistant unavailable, the contact links still work.', error);
+    }
+  };
+
+  const scheduleAssistant = () => {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(() => mountAssistant(), { timeout: 3000 });
+    } else {
+      window.setTimeout(() => mountAssistant(), 800);
+    }
+  };
+
+  scheduleAssistant();
+
   // Expose a minimal handle for debugging without polluting the global scope
   // with anything that could collide.
   window.__portfolio = {
